@@ -27,8 +27,8 @@ public class MainActivity extends Activity {
 
   @Override public void onCreate(Bundle state) {
     super.onCreate(state);
-    FrameLayout frame=new FrameLayout(this);frame.setBackgroundColor(0xfffff8fb);
-    web=new WebView(this);frame.addView(web,new FrameLayout.LayoutParams(-1,-1));setContentView(frame);web.setBackgroundColor(0xfffff8fb);
+    FrameLayout frame=new FrameLayout(this);frame.setBackgroundColor(0xfff7fbff);
+    web=new WebView(this);frame.addView(web,new FrameLayout.LayoutParams(-1,-1));setContentView(frame);web.setBackgroundColor(0xfff7fbff);
     int uiFlags=android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;if(android.os.Build.VERSION.SDK_INT>=26)uiFlags|=android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
     getWindow().getDecorView().setSystemUiVisibility(uiFlags);
     if(android.os.Build.VERSION.SDK_INT>=30)getWindow().setDecorFitsSystemWindows(false);
@@ -100,11 +100,11 @@ public class MainActivity extends Activity {
   private void rememberFirstVersion31(){
     android.content.SharedPreferences p=getSharedPreferences("app-release",MODE_PRIVATE);
     if(p.contains("firstVersion"))return;
-    int first=38;try{android.content.pm.PackageInfo i=getPackageManager().getPackageInfo(getPackageName(),0);if(i.firstInstallTime<i.lastUpdateTime)first=30;}catch(Exception ignored){}
+    int first=39;try{android.content.pm.PackageInfo i=getPackageManager().getPackageInfo(getPackageName(),0);if(i.firstInstallTime<i.lastUpdateTime)first=30;}catch(Exception ignored){}
     p.edit().putInt("firstVersion",first).commit();
   }
   public class SaveBridge {
-    @JavascriptInterface public String getAppInfo31(){try{return new org.json.JSONObject().put("currentVersion",38).put("firstVersion",getSharedPreferences("app-release",MODE_PRIVATE).getInt("firstVersion",38)).toString();}catch(Exception e){return "{}";}}
+    @JavascriptInterface public String getAppInfo31(){try{return new org.json.JSONObject().put("currentVersion",39).put("firstVersion",getSharedPreferences("app-release",MODE_PRIVATE).getInt("firstVersion",39)).toString();}catch(Exception e){return "{}";}}
     @JavascriptInterface public String beginSave(String name,String mime){
       final String token;synchronized(MainActivity.this){if(saveToken!=null)return "";token=UUID.randomUUID().toString();saveToken=token;}
       final String safe=name==null?"rose-phone-backup.json":name.replaceAll("[\\\\/:*?\"<>|\\p{Cntrl}]","_");

@@ -11,9 +11,12 @@ function boot(entries={},native=null,path='index.html'){
  let redirected='';const location=new URL('https://example.test/meigui-/'+path+'?app=1');location.replace=s=>redirected=s;
  const c={Update31:U,localStorage:store,location,URL,Object,NativeRose:native?{getAppInfo31:()=>JSON.stringify(native)}:undefined};c.window=c;vm.createContext(c);vm.runInContext(fs.readFileSync('dist/boot31.js','utf8'),c);return {c,store,redirected};
 }
-A.equal(boot().c.roseBuild31.firstVersion,U.CURRENT);A.equal(boot({'palais.roles':'saved'}).redirected,'https://example.test/meigui-/layout30.html?app=1');
+A.equal(boot().c.roseBuild31.firstVersion,U.CURRENT);A.equal(boot({'palais.roles':'saved'}).redirected,'');
+A.equal(boot({'palais.roles':'saved','palais.uiMode31':'v30'}).redirected,'https://example.test/meigui-/layout30.html?app=1');
+A.equal(U.mode(38,'v38'),'v38');A.equal(U.mode(39,'v38'),'latest');
+A.match(boot({'palais.firstVersion31':'38','palais.uiMode31':'v38'}).redirected,/layout38.html/);
 const updated=boot({'palais.firstVersion31':'3'},{firstVersion:30,currentVersion:31});A.equal(updated.c.roseBuild31.firstVersion,30);A.equal(updated.store['palais.roles'],undefined);
 const latest=boot({'palais.uiMode31':'latest','palais.roles':'unchanged'},{firstVersion:30,currentVersion:31},'layout30.html');A.match(latest.redirected,/index.html\?app=1$/);A.equal(latest.store['palais.roles'],'unchanged');
-for(const page of ['index.html','layout30.html','layout31.html']){const s=fs.readFileSync('dist/'+page,'utf8');for(const m of s.matchAll(/(?:src|href)="([^"?#]+)(?:[?#][^"]*)?"/g))A.ok(fs.existsSync('dist/'+m[1]),page+' missing '+m[1]);A.ok(s.indexOf('boot31.js')<s.indexOf('core.js"></script>'))}
+for(const page of ['index.html','layout30.html','layout31.html','layout38.html']){const s=fs.readFileSync('dist/'+page,'utf8');for(const m of s.matchAll(/(?:src|href)="([^"?#]+)(?:[?#][^"]*)?"/g))A.ok(fs.existsSync('dist/'+m[1]),page+' missing '+m[1]);A.ok(s.indexOf('boot31.js')<s.indexOf('core.js"></script>'))}
 const java=fs.readFileSync('android/MainActivity.java','utf8');A.ok(java.includes('frame.setOnApplyWindowInsetsListener'));A.ok(!java.includes('web.setOnApplyWindowInsetsListener'));A.ok(java.includes('Math.max(bars.bottom,ime.bottom)'));A.ok(java.includes('p.contains("firstVersion")'));
 console.log('v31: version-history boundaries, manifest/download validation, real layout routing, native baseline precedence, unchanged storage and asset integrity passed');

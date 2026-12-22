@@ -1,0 +1,79 @@
+{
+  "version": 39,
+  "sha256": "03a3fbd20fcfedeb080ddbb02ecadbb66641d45b280ad59712620ec29e5dd01f",
+  "size": 11586777,
+  "parts": [
+    {
+      "name": "part-000.bin",
+      "size": 983040,
+      "sha256": "0d460310f87393a29586e59b186ec869ad668c0474b9525a2401ab825ec803ab",
+      "gitsha": "d0f86c3993b066ee16f846d15314eb267d6b3f08"
+    },
+    {
+      "name": "part-001.bin",
+      "size": 983040,
+      "sha256": "447cba313520b7cd4e4d97671628f8a803565d1f82e31f0f2877d4396d2c1852",
+      "gitsha": "ec1d65e8285ff846ecf912e9ce66976d17dcc00e"
+    },
+    {
+      "name": "part-002.bin",
+      "size": 983040,
+      "sha256": "dcd29814b1c018fe899f13199c87696f2a505c99e165cf979e020ad79d18cc3c",
+      "gitsha": "3bd399c005548873a3a37b09edf1dc641b437080"
+    },
+    {
+      "name": "part-003.bin",
+      "size": 983040,
+      "sha256": "a3612a3709474254635e2b5ed3ccf82aa08f1837601c000a012aeec35cc7fc16",
+      "gitsha": "a229d2bf1aefade1a24910a68a11d65b1ea8ef26"
+    },
+    {
+      "name": "part-004.bin",
+      "size": 983040,
+      "sha256": "3bcee3c11a77c9f2026faae710b3dfe2d64c2331db8626da0c7e9c5324389e2f",
+      "gitsha": "1e15c25d704de394724467358689e6f615201f94"
+    },
+    {
+      "name": "part-005.bin",
+      "size": 983040,
+      "sha256": "ebf4daa414dabe5e33e7b97c24ff1c1eff65e7c2e4d4144225cdd26e911eba35",
+      "gitsha": "01f3dec8103d5748d72a9252aed5914a36b690e4"
+    },
+    {
+      "name": "part-006.bin",
+      "size": 983040,
+      "sha256": "745cc11c8b924d30d5b1cd742e00f0dcf28ce5d08cff50fca7a07988391e804d",
+      "gitsha": "0a982f8d442a962892bc5e5b0276b2ee3bf63838"
+    },
+    {
+      "name": "part-007.bin",
+      "size": 983040,
+      "sha256": "f23cedcd1f9212ace75f91a91b71ea2feb788af8770667979d3ec51f6b33a22b",
+      "gitsha": "baa01edd3cf40c236ecb41daa8a54f6f830fb4a5"
+    },
+    {
+      "name": "part-008.bin",
+      "size": 983040,
+      "sha256": "611e0e9c1c02907ad118a9a5ed32175a1e3a442faf55ed828eaf18e051432d35",
+      "gitsha": "931c647ec68797fe3608b36f245969e5e62ebe9b"
+    },
+    {
+      "name": "part-009.bin",
+      "size": 983040,
+      "sha256": "b1e24091bb47e749475e9b4970c3c5bbfb17ef789e421ae1dc3e6819bc4d05ec",
+      "gitsha": "ad205cabd5837786f0ff5d70cdc67b1a3c924137"
+    },
+    {
+      "name": "part-010.bin",
+      "size": 983040,
+      "sha256": "547fd88bf8d17db9c8ca7aee518f8680071f741aadf405aa69e7b214684b99b4",
+      "gitsha": "fabab10152f193cec098bae4f09c087c51a4cd63"
+    },
+    {
+      "name": "part-011.bin",
+      "size": 773337,
+      "sha256": "0cc611812037fac843dbaf047c8879d47f64bf7fd0422626a76937e726a94457",
+      "gitsha": "e7d74662eabab9252b8a7f37f2b8a05a007ea673"
+    }
+  ]
+}

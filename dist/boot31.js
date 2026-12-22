@@ -6,7 +6,7 @@
   if(Update31.validVersion(info?.firstVersion))first=info.firstVersion;
   else if(!Update31.validVersion(first)){first=Object.keys(localStorage).some(k=>k.startsWith('palais.')&&k!=='palais.firstVersion31')?30:Update31.CURRENT}
   localStorage.setItem('palais.firstVersion31',String(first));
-  const saved=localStorage.getItem('palais.uiMode31'),selected=Update31.mode(first,saved);
+  const saved=localStorage.getItem('palais.uiMode31'),selected=Update31.mode(first,saved||'latest');
   window.roseBuild31={firstVersion:first,currentVersion:Update31.CURRENT,native:!!info,mode:selected};
   const here=new URL(location.href),target=Update31.LAYOUTS[selected];
   if(here.pathname.split('/').pop()!==target){const next=new URL(target,here);next.search=here.search;next.hash=here.hash;location.replace(next.href)}

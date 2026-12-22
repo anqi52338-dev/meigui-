@@ -1,7 +1,16 @@
 {
   "schema": 1,
-  "latest": 38,
+  "latest": 39,
   "releases": [
+    {
+      "version": 39,
+      "date": "2026-12-22",
+      "notes": [
+        "云朵野餐新桌面，重绘应用图标、时钟插画和底部导航",
+        "晴空蓝、蜜桃橙、香芋紫、新叶绿四套主题，搭配三只桌面伙伴",
+        "更新微信、手账和设置等内页外观，保留旧布局切换"
+      ]
+    },
     {
       "version": 38,
       "date": "2026-11-25",
@@ -77,7 +86,7 @@
     }
   ],
   "apk": {
-    "url": "https://anqi52338-dev.github.io/meigui-/downloads/rose-phone-android-v38.apk",
-    "sha256": "ab7db127ea4b8db044364015cff20944e7108b400a09b4ef9a9c7b240a9ef805"
+    "url": "https://anqi52338-dev.github.io/meigui-/downloads/rose-phone-android-v39.apk",
+    "sha256": "03a3fbd20fcfedeb080ddbb02ecadbb66641d45b280ad59712620ec29e5dd01f"
   }
 }
