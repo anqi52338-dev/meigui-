@@ -13,13 +13,13 @@ res=build/'res';(res/'values').mkdir(parents=True,exist_ok=True);(res/'drawable'
 shutil.copyfile(src/'res/values/styles.xml',res/'values/styles.xml');shutil.copyfile(repo/'dist/app-icon27-192.png',res/'drawable/ic_launcher.png')
 compiled=build/'resources.zip';base=build/'resources.apk'
 run([aapt,'compile','--dir',res,'-o',compiled]);run([aapt,'link','-I',platform,'--manifest',src/'AndroidManifest.xml','-o',base,compiled])
-classes=build/'classes';classes.mkdir(exist_ok=True);run([javac,'--release','8','-encoding','UTF-8','-classpath',platform,'-d',classes,src/'MainActivity.java'])
+classes=build/'classes';classes.mkdir(exist_ok=True);run([javac,'--release','8','-encoding','UTF-8','-classpath',platform,'-d',classes,src/'MainActivity.java',src/'WebEdition.java'])
 dex=build/'dex';dex.mkdir(exist_ok=True);run([java,'-cp',d8,'com.android.tools.r8.D8','--lib',platform,'--min-api','24','--output',dex,*classes.rglob('*.class')])
 unsigned=build/'unsigned.apk';shutil.copyfile(base,unsigned)
 with zipfile.ZipFile(unsigned,'a',zipfile.ZIP_DEFLATED) as z:
     z.write(dex/'classes.dex','classes.dex')
     for f in sorted((repo/'dist').rglob('*')):
-        if not f.is_file() or f.name=='app-updates.json' or f.relative_to(repo/'dist').as_posix()=='brand/envelope-v31.png' or f.suffix.lower() in ('.apk','.zip','.gz') or 'downloads' in f.relative_to(repo/'dist').parts:continue
+        if not f.is_file() or f.name in ('app-updates.json','live40.txt') or f.relative_to(repo/'dist').as_posix()=='brand/envelope-v31.png' or f.suffix.lower() in ('.apk','.zip','.gz') or 'downloads' in f.relative_to(repo/'dist').parts:continue
         name=f.relative_to(repo/'dist').as_posix();data=f.read_bytes()
         if name in ('index.html','layout30.html','layout31.html','layout38.html'):data=data.decode('utf-8').replace('</body>','<script src="native30.js"></script></body>').encode('utf-8')
         if name in ('upgrade22.js','legacy30/upgrade22.js','legacy31/upgrade22.js'):

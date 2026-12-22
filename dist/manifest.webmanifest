@@ -5,18 +5,18 @@
   "start_url": "./?app=1",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f7fbff",
-  "theme_color": "#b2deff",
+  "background_color": "#fffafd",
+  "theme_color": "#fff8fb",
   "lang": "zh-CN",
   "icons": [
     {
-      "src": "app-icon27-192.png?v=39",
+      "src": "app-icon27-192.png?v=40",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "app-icon27-512.png?v=39",
+      "src": "app-icon27-512.png?v=40",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

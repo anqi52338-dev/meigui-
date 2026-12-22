@@ -27,8 +27,8 @@ public class MainActivity extends Activity {
 
   @Override public void onCreate(Bundle state) {
     super.onCreate(state);
-    FrameLayout frame=new FrameLayout(this);frame.setBackgroundColor(0xfff7fbff);
-    web=new WebView(this);frame.addView(web,new FrameLayout.LayoutParams(-1,-1));setContentView(frame);web.setBackgroundColor(0xfff7fbff);
+    FrameLayout frame=new FrameLayout(this);frame.setBackgroundColor(0xfffff9fb);
+    web=new WebView(this);frame.addView(web,new FrameLayout.LayoutParams(-1,-1));setContentView(frame);web.setBackgroundColor(0xfffff9fb);
     int uiFlags=android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;if(android.os.Build.VERSION.SDK_INT>=26)uiFlags|=android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
     getWindow().getDecorView().setSystemUiVisibility(uiFlags);
     if(android.os.Build.VERSION.SDK_INT>=30)getWindow().setDecorFitsSystemWindows(false);
@@ -75,7 +75,73 @@ public class MainActivity extends Activity {
       @Override public void onPermissionRequestCanceled(PermissionRequest req){if(mediaRequest==req)mediaRequest=null;}
     });
     web.setDownloadListener((url,agent,disposition,mime,size)->{if(url.startsWith("https://"))external(Uri.parse(url));else message("请使用应用内的导出按钮保存文件");});
+    syncWeb(true);
+  }
+  // One immutable UI per WebView session. Keep the old origin for IndexedDB and localStorage.
+  private static final String[] MIRRORS={"https://anqi52338-dev.github.io/meigui-/","https://rose-palais-phone.anqi52338.chatgpt.site/"};
+  private static final java.util.concurrent.ExecutorService syncThread=java.util.concurrent.Executors.newSingleThreadExecutor();
+  private volatile WebEdition active,ready;
+  private boolean started;
+  private long lastCheck;
+
+  private byte[] fetchWeb(String url,int limit) throws IOException {
+    java.net.HttpURLConnection conn=(java.net.HttpURLConnection)new java.net.URL(url).openConnection();
+    conn.setInstanceFollowRedirects(false);
+    conn.setUseCaches(false);
+    conn.setConnectTimeout(2400);
+    conn.setReadTimeout(4500);
+    try{
+      if(conn.getResponseCode()!=200)throw new IOException("Offline");
+      try(InputStream in=conn.getInputStream()){return WebEdition.read(in,limit);}
+    }finally{conn.disconnect();}
+  }
+  private void startWeb(){
+    if(started||isDestroyed()||isFinishing())return;
+    started=true;active=ready;
     web.loadUrl("https://"+HOST+PREFIX+"index.html?app=1");
+  }
+  private void syncWeb(boolean launch){
+    lastCheck=android.os.SystemClock.elapsedRealtime();
+    syncThread.execute(()->{
+      try{
+        android.content.pm.Signature cert=getPackageManager().getPackageInfo(getPackageName(),PackageManager.GET_SIGNATURES).signatures[0];
+        java.security.PublicKey publicKey=java.security.cert.CertificateFactory.getInstance("X.509")
+          .generateCertificate(new ByteArrayInputStream(cert.toByteArray())).getPublicKey();
+        android.util.AtomicFile cache=new android.util.AtomicFile(new File(getNoBackupFilesDir(),"rose-web-40"));
+        if(launch){
+          try(DataInputStream in=new DataInputStream(cache.openRead())){
+            WebEdition cached=WebEdition.authenticate(in.readUTF(),publicKey);
+            if(cached.revision>1)ready=cached.unpack(WebEdition.read(in,WebEdition.LIMIT));
+          }catch(Exception ignored){/* The embedded UI is always available. */}
+          runOnUiThread(()->{if(!isDestroyed())web.postDelayed(this::startWeb,1800);});
+        }
+        for(String base:MIRRORS){
+          try{
+            String header=new String(fetchWeb(base+"live40.txt?t="+System.currentTimeMillis(),2048),java.nio.charset.StandardCharsets.US_ASCII);
+            WebEdition next=WebEdition.authenticate(header,publicKey);
+            if(next.revision<=(ready==null?1:ready.revision))break;
+            byte[] zip=fetchWeb(base+"live40.zip?rev="+next.revision,WebEdition.LIMIT);
+            next=next.unpack(zip);
+            FileOutputStream file=cache.startWrite();
+            try{
+              DataOutputStream out=new DataOutputStream(file);
+              out.writeUTF(header);out.write(zip);out.flush();cache.finishWrite(file);
+            }catch(IOException err){cache.failWrite(file);throw err;}
+            ready=next;
+            break;
+          }catch(Exception offline){/* Try the second site, never accept an unsigned response. */}
+        }
+      }catch(Exception ignored){/* Stay on the last working UI. */}
+      runOnUiThread(()->{
+        if(isFinishing()||isDestroyed())return;
+        if(!started){startWeb();return;}
+        // Never interrupt chats, media, drafts or dialogs when a slow update finishes.
+        if(!launch&&ready!=null&&active!=ready)
+          web.evaluateJavascript("typeof tab!=='undefined' && tab==='home' && !document.querySelector('dialog[open],audio,video') && typeof installationBusy29==='function' && !installationBusy29()",ok->{
+            if("true".equals(ok)&&!isDestroyed()&&!isFinishing()){active=ready;web.reload();}
+          });
+      });
+    });
   }
   private boolean local(Uri u){return "https".equals(u.getScheme())&&HOST.equals(u.getHost())&&u.getPath()!=null&&u.getPath().startsWith(PREFIX);}
   private WebResourceResponse asset(Uri uri){
@@ -85,7 +151,11 @@ public class MainActivity extends Activity {
     path=path.substring(PREFIX.length());if(path.isEmpty())path="index.html";
     String mime=path.endsWith(".js")?"application/javascript":path.endsWith(".css")?"text/css":path.endsWith(".json")||path.endsWith(".webmanifest")?"application/json":URLConnection.guessContentTypeFromName(path);
     if(mime==null)mime="application/octet-stream";
-    try{WebResourceResponse r=new WebResourceResponse(mime,"UTF-8",getAssets().open("www/"+path));r.setResponseHeaders(Collections.singletonMap("Cache-Control","no-cache"));return r;}
+    try{
+      WebEdition session=active;
+      InputStream resource=session==null?null:session.open(path);
+      if(resource==null)resource=getAssets().open("www/"+path);
+      WebResourceResponse r=new WebResourceResponse(mime,"UTF-8",resource);r.setResponseHeaders(Collections.singletonMap("Cache-Control","no-store"));return r;}
     catch(IOException e){return response(404,"Not Found");}
   }
   private WebResourceResponse response(int status,String text){return new WebResourceResponse("text/plain","UTF-8",status,text,Collections.emptyMap(),new ByteArrayInputStream(text.getBytes(java.nio.charset.StandardCharsets.UTF_8)));}
@@ -100,11 +170,11 @@ public class MainActivity extends Activity {
   private void rememberFirstVersion31(){
     android.content.SharedPreferences p=getSharedPreferences("app-release",MODE_PRIVATE);
     if(p.contains("firstVersion"))return;
-    int first=39;try{android.content.pm.PackageInfo i=getPackageManager().getPackageInfo(getPackageName(),0);if(i.firstInstallTime<i.lastUpdateTime)first=30;}catch(Exception ignored){}
+    int first=40;try{android.content.pm.PackageInfo i=getPackageManager().getPackageInfo(getPackageName(),0);if(i.firstInstallTime<i.lastUpdateTime)first=30;}catch(Exception ignored){}
     p.edit().putInt("firstVersion",first).commit();
   }
   public class SaveBridge {
-    @JavascriptInterface public String getAppInfo31(){try{return new org.json.JSONObject().put("currentVersion",39).put("firstVersion",getSharedPreferences("app-release",MODE_PRIVATE).getInt("firstVersion",39)).toString();}catch(Exception e){return "{}";}}
+    @JavascriptInterface public String getAppInfo31(){try{return new org.json.JSONObject().put("currentVersion",40).put("firstVersion",getSharedPreferences("app-release",MODE_PRIVATE).getInt("firstVersion",40)).toString();}catch(Exception e){return "{}";}}
     @JavascriptInterface public String beginSave(String name,String mime){
       final String token;synchronized(MainActivity.this){if(saveToken!=null)return "";token=UUID.randomUUID().toString();saveToken=token;}
       final String safe=name==null?"rose-phone-backup.json":name.replaceAll("[\\\\/:*?\"<>|\\p{Cntrl}]","_");
@@ -116,6 +186,6 @@ public class MainActivity extends Activity {
   }
   @Override public void onBackPressed(){web.evaluateJavascript("(function(){const d=[...document.querySelectorAll('dialog[open]')].pop();if(d){d.close();return false}if(typeof tab!=='undefined'&&tab!=='home'&&typeof back21==='function'){back21();return false}return true})()",v->{if("true".equals(v))finish();});}
   @Override protected void onPause(){super.onPause();web.onPause();}
-  @Override protected void onResume(){super.onResume();if(web!=null)web.onResume();}
+  @Override protected void onResume(){super.onResume();if(web!=null)web.onResume();if(started&&android.os.SystemClock.elapsedRealtime()-lastCheck>60000)syncWeb(false);}
   @Override protected void onDestroy(){if(chooser!=null)chooser.onReceiveValue(null);if(mediaRequest!=null)mediaRequest.deny();closeSave();web.removeJavascriptInterface("NativeRose");web.destroy();super.onDestroy();}
 }

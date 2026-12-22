@@ -1,36 +1,55 @@
 /* Cloud Picnic — presentation only. Keep the same storage, navigation and widget actions. */
 (function(){
- const A=PicnicArt,T=PalaisTheme;
- T.list=[
+ const T=PalaisTheme,original=T.list,oldPaths={...WX19_PATHS};
+ const petal={id:'petal',name:'花瓣轻纱',en:'PETAL VEIL',note:'浅粉 · 薄荷 · 淡紫',meta:'#fff8fb',swatches:['#ffe2ec','#d7f1e3','#ebe2ff','#ac5576']};
+ const picnic=[
   ['picnic','云朵野餐','晴空蓝','#b2deff','#fff1ad','#bddd97','#3875a9'],
   ['apricot','杏子果酱','蜜桃橙','#ffcfb0','#ffe8a3','#c9dd96','#af5535'],
   ['lilac','紫芋星糖','香芋紫','#d5c8ff','#ffdaed','#badbd3','#7357ae'],
   ['pear','青梨花园','新叶绿','#b6e6cf','#fff1af','#a8d290','#28785e']
  ].map(([id,name,note,sky,sun,grass,accent])=>({id,name,note,en:note,meta:sky,swatches:[sky,sun,grass,accent]}));
- T.storageKey='palais.theme39';T.fallback='picnic';
+ T.list=[petal,...original,...picnic];
+ T.storageKey='palais.look40';T.fallback='petal';
  T.mascots=[{id:'dog',name:'吐司狗'},{id:'cat',name:'牛奶猫'},{id:'bunny',name:'棉花兔'}];
  T.mascot=function(store){try{const id=(store||localStorage).getItem(this.mascotKey);if(this.mascots.some(m=>m.id===id))return id}catch{}return 'dog'};
  const apply=T.apply;
+ let A,classic;
  T.apply=function(id,doc){
   const active=apply.call(this,id,doc);
-  if(doc)this.find(active).swatches.forEach((v,i)=>doc.documentElement.style.setProperty(['--sky','--sun','--grass','--accent'][i],v));
+  if(!doc)return active;
+  const t=this.find(active),root=doc.documentElement;
+  classic=original.includes(t);
+  A=t===petal?Petal40:PicnicArt;
+  root.dataset.look=classic?'heritage':t===petal?'petal':'picnic';
+  doc.getElementById('picnicCSS').media=classic?'not all':'all';
+  ['--sky','--sun','--grass','--accent'].forEach((key,i)=>{
+   if(classic)root.style.removeProperty(key);else root.style.setProperty(key,t.swatches[i]);
+  });
+  Object.assign(WX19_PATHS,oldPaths);
+  if(!classic)paintGlyphs();
+  const brand=doc.querySelector('.pic-brand svg');
+  if(brand)brand.outerHTML=A.logo;
+  const tool=doc.querySelector('#picStyle svg');
+  if(tool)tool.outerHTML=A.flower;
   return active;
  };
- T.apply(T.current(),document);
  const theme=()=>openThemePicker(()=>{if(tab==='home'||tab==='me')render()});
  openThemePicker=function(after){
   const now=T.current(),pet=T.mascot();
-  const d=panel(`<div class="pic-picker"><h2>主题配色</h2><div class="pic-palette">${T.list.map(t=>`<button data-theme-id="${t.id}" aria-pressed="${t.id===now}" style="--sky:${t.swatches[0]};--grass:${t.swatches[2]}"><span>${A.hero(pet)}</span><strong>${t.name}</strong><small>${t.id===now?'使用中':t.note}</small></button>`).join('')}</div>
-   <h3>桌面伙伴</h3><div class="pic-pets">${T.mascots.map(m=>`<button data-mascot-id="${m.id}" aria-pressed="${m.id===pet}">${A.mascot(m.id)}${m.name}</button>`).join('')}</div>
-   <button class="primary full" id="closeTheme">完成</button></div>`);
+  const item=t=>`<button data-theme-id="${t.id}" aria-pressed="${t.id===now}"><i>${t.swatches.map(color=>`<span style="background:${color}"></span>`).join('')}</i><b>${t.name}</b><small>${t.id===now?'已选':'选择'}</small></button>`;
+  const d=panel(`<div class="palette40"><h2>主题配色</h2>${item(petal)}<h3>经典系列</h3>${original.map(item).join('')}<h3>野餐系列</h3>${picnic.map(item).join('')}
+    <h3>桌面伙伴</h3><div class="pets40">${T.mascots.map(m=>`<button data-mascot-id="${m.id}" aria-pressed="${m.id===pet}">${A.mascot(m.id)}${m.name}</button>`).join('')}</div>
+    <button class="primary full" id="closeTheme">完成</button></div>`);
   d.querySelectorAll('[data-theme-id],[data-mascot-id]').forEach(b=>b.onclick=()=>{
    const {themeId,mascotId}=b.dataset;
+   if(!(themeId?T.save(themeId):T.setMascot(mascotId,document)))return toast('保存失败，请检查存储空间');
    if(themeId)T.apply(themeId,document);
-   if(!(themeId?T.save(themeId):T.setMascot(mascotId,document)))toast('无法保存外观，请检查存储空间');
-   d.close();if(typeof after==='function')after();openThemePicker(after);
+   d.close();
+   if(typeof after==='function')after();else if(tab==='home'||tab==='me')render();
   });
   $('#closeTheme').onclick=()=>d.close();
  };
+ function paintGlyphs(){
  // Channel and action glyphs retain the existing hit areas and accessible labels.
  const glyphs={camera:'album',image:'album',chat:'wechat',book:'read22',moments:'memory',gear:'settings',cal:'calendar',note:'memos',wallet:'expenses',star:'simulator',sun:'weather',smile:'stickers',compass:'memory',card:'book',fav:'diary',folder:'memos'};
  const lines={
@@ -47,6 +66,8 @@
  for(const [name,id] of Object.entries(glyphs))WX19_PATHS[name]=A.icon(id).replace('<svg ','<svg width="24" height="24" ');
  for(const [name,d] of Object.entries(lines))WX19_PATHS[name]='<path d="'+d+'" stroke-width="2"/>';
  WX19_PATHS.more='<g fill="var(--sky)" stroke="var(--stroke)"><circle cx="4" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="20" cy="12" r="2.2"/></g>';
+ }
+ T.apply(T.current(),document);
  const page=document.querySelector('.page');
  page.insertAdjacentHTML('afterbegin',`<div class="pic-land" aria-hidden="true"><i>${A.cloud}</i><i>${A.cloud}</i><i>${A.star}</i><i>${A.flower}</i><i>${A.flower}</i><i>${A.star}</i></div>
   <div class="pic-brand">${A.logo}<b>玫瑰小手机</b></div>
@@ -57,13 +78,14 @@
  const oldDesktop=renderDesktop;
  renderDesktop=function(){
   oldDesktop();
+  if(classic)return;
   const wrap=$('#desktopPages'),[first,second,third]=wrap.children;
   const music=$('#musicWidget22'),water=$('.water-widget24'),calendar=$('.month-widget'),tasks=$('.todo-widget'),weather=$('#desktopWeather');
   wrap.parentNode.className='pic-desktop';
   wrap.parentNode.querySelector('.desktop-heading').remove();
   wrap.className='pic-pages';
   [...wrap.children].forEach(p=>p.className='pic-sheet');
-  first.innerHTML=`<button class="pic-hero" id="desktopTheme" aria-label="切换桌面主题和伙伴">${A.hero(T.mascot())}<span class="pic-clock"><b id="bigTime"></b><small>${desktopDate()}</small></span></button>
+  first.innerHTML=`<button class="pic-hero" id="desktopTheme" aria-label="切换桌面主题和伙伴">${A.hero(T.mascot())}<span class="pic-clock"><em class="petal-label">Petit jardin</em><b id="bigTime"></b><small>${desktopDate()}</small></span></button>
    ${row(['wechat','homeland','diary','album'])}<div class="pic-duo"></div>${row(['shop','music','calendar','weather'])}`;
   $('#desktopTheme').onclick=theme;
   time();
@@ -86,11 +108,12 @@
  const dock=configureDock;
  configureDock=function(){
   dock();
+  if(classic)return;
   document.querySelector('.phone').dataset.app=tab;
   document.querySelectorAll('.dock [data-tab],.dock [data-wx]').forEach(b=>{
    const id=b.dataset.tab||({chat:'wechat',contacts:'read22',discover:'memory',wxme:'me'})[b.dataset.wx];
    if(!id)return;
-   const prev=b.querySelector('svg')||b.querySelector('span');
+   const prev=b.querySelector('.pic-nav')||b.querySelector('svg')||b.querySelector('span');
    if(prev)prev.outerHTML=`<i class="pic-nav">${id==="me"?A.mascot(T.mascot()):A.icon(id)}</i>`;
   });
   const header=screen.querySelector('.heading h2,.view>h2');

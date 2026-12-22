@@ -1,0 +1,67 @@
+/* Shared chooser, including the five original palettes. */
+:root[data-look=heritage] :is(.pic-brand,.pic-tools,.pic-land),:root:not([data-look=petal]) .petal-label{display:none!important}
+:root[data-look] .palette40{color:var(--f-ink);padding:0 1px}
+:root[data-look] .palette40 h2{font-size:19px;margin:4px 0 16px}
+:root[data-look] .palette40 h3{font-size:12px;letter-spacing:1px;margin:18px 0 7px;color:var(--f-muted)}
+:root[data-look] .palette40 button:not(.primary){display:flex;align-items:center;border:1px solid var(--f-line);border-radius:15px;padding:11px 12px;width:100%;margin:6px 0;background:#fff;color:var(--f-ink);gap:12px;cursor:pointer}
+:root[data-look] .palette40 button[aria-pressed=true]{border-color:var(--f-accent);background:var(--f-soft)}
+.palette40 button i{display:flex;padding-left:4px}
+.palette40 button i span{width:19px;height:19px;border:1.4px solid white;border-radius:50%;margin-left:-4px;box-shadow:0 0 0 .5px #71435e22}
+.palette40 button b{font-size:13px;font-weight:500}
+.palette40 button small{margin-left:auto;font-size:11px;color:var(--f-muted)}
+.palette40 button[aria-pressed=true] small{color:var(--f-accent);font-weight:bold}
+.palette40 .pets40{display:flex;gap:8px;margin-bottom:16px}
+.palette40 .pets40 button{flex-direction:column;font-size:11px}
+.palette40 .pets40 svg{width:42px;height:42px}
+:root[data-look=petal]{
+ --stroke:#69535f;--f-ink:#624d58;--f-muted:#89757f;--f-line:#f5e8ee;--f-soft:#fff0f6;--f-bg:#fffcfd;--paper:#fff;
+ --float:0 4px 18px #b5688110;--glow:inset 0 1px 0 #fff,0 5px 15px #b8758a13,0 1px 2px #bd729313;
+ --glass:linear-gradient(135deg,#ffffffef,#ffffff90);
+}
+:root[data-look=petal] .pic-land{background:radial-gradient(ellipse at 87% 78%,#eee8ff 0,transparent 41%),radial-gradient(ellipse at 13% 74%,#edf9f3 0,transparent 37%),linear-gradient(155deg,#fff3f7,#fffdfd 57%,#fff0f5)}
+:root[data-look=petal] .pic-land :is(i:nth-child(-n+3),i:last-child),:root[data-look=petal] .pic-land:before,:root[data-look=petal] .pic-land:after{display:none}
+:root[data-look=petal] .pic-land i:nth-child(4),:root[data-look=petal] .pic-land i:nth-child(5){width:25px;opacity:.36;bottom:19%;left:14%}
+:root[data-look=petal] .pic-land i:nth-child(5){left:80%;bottom:72%;width:32px}
+:root[data-look=petal] .pic-brand{font-size:15px;color:#865c70;letter-spacing:.12em}
+:root[data-look=petal] .pic-brand b{font-weight:500}
+:root[data-look=petal] .pic-brand svg{width:40px}
+:root[data-look=petal] .pic-tools button{background:#ffffffac;border:1px solid #fff;box-shadow:var(--glow);font-weight:500;font-size:12px}
+:root[data-look=petal] body .page .phone{background:#fffbfd!important;border-color:white!important;box-shadow:0 0 0 1px #f9e8ee,0 26px 82px #bb759328,0 4px 16px #da94af14!important}
+:root[data-look=petal] body .page .phone.desktop-mode{background:radial-gradient(ellipse at 8% 51%,#ffedf475,transparent 58%),radial-gradient(ellipse at 100% 87%,#eee8ff87,transparent 51%),linear-gradient(#fff9fb,#fff 52%,#fff8fa)!important}
+:root[data-look=petal] body .phone .status{color:#796771!important;font-size:11px}
+:root[data-look=petal] body .phone .homebar{background:#dfaebf!important;opacity:.48;height:3px}
+:root[data-look=petal] body .phone .status .island{background:#6d5e67!important}
+:root[data-look=petal] #screen .pic-sheet .pic-hero{border:1px solid white;box-shadow:var(--glow);border-radius:26px;background:#fff8fb}
+:root[data-look=petal] #screen .pic-clock{left:8%;top:16%;color:#795663}
+:root[data-look=petal] #screen .pic-clock #bigTime{font:400 44px/1.19 Georgia,serif!important;font-size:14cqw!important;letter-spacing:-.04em}
+:root[data-look=petal] #screen .pic-clock small{color:#997480;letter-spacing:.08em;font:500 12px/1.45 var(--t-font);padding:0;margin-top:5px;background:none}
+:root[data-look=petal] #screen .petal-label{font:italic 14px Georgia,serif;letter-spacing:.065em;color:#aa7188;margin-bottom:4px}
+:root[data-look=petal] #screen .pic-app>span{background:var(--glass);box-shadow:var(--glow);border:1.2px solid white;border-radius:30%}
+:root[data-look=petal] #screen .pic-app>span svg{width:64%;height:64%;stroke-width:1.45}
+:root[data-look=petal] #screen .pic-app small{font-size:12px;font-weight:450;letter-spacing:.04em;color:#705964}
+:root[data-look=petal] #screen .pic-sheet :is(.month-widget,.todo-widget,.weather-widget,.pic-custom,.pic-story,.pic-water),:root[data-look=petal] #screen .pic-sheet .pic-duo button.pic-music{border:1.2px solid white!important;box-shadow:var(--glow)!important;background:var(--glass)!important;border-radius:22px!important}
+:root[data-look=petal] #screen .pic-sheet .pic-duo button.pic-music{background:linear-gradient(125deg,#faf7ff,#f4edff)!important}
+:root[data-look=petal] #screen .pic-sheet .pic-duo .pic-water{background:linear-gradient(135deg,#f7fffc,#e8f9f2)!important}
+:root[data-look=petal] #screen .pic-sheet .pic-duo .pic-water :is(#addWater24,#undoWater24),:root[data-look=petal] #screen .pic-music #musicPlay22,:root[data-look=petal] #screen .pic-planner #desktopAddTodo{border:0!important;background:#ffffffc9;color:#795e78;box-shadow:var(--float);font-weight:500}
+:root[data-look=petal] #screen .pic-sheet .pic-duo .pic-water :is(#addWater24,#undoWater24){color:#497662}
+:root[data-look=petal] #screen .pic-duo b{font-weight:550}
+:root[data-look=petal] #screen .pic-duo #songLabel22{color:#85768f}
+:root[data-look=petal] #screen .pic-duo #cups24{color:#517663;font-weight:500}
+:root[data-look=petal] #screen .pic-sheet :is(.pic-story,.month-widget){background:linear-gradient(130deg,#fff4f8,#ffffff)!important}
+:root[data-look=petal] .pic-dots i{height:6px;width:6px;background:#e4d4df}
+:root[data-look=petal] .pic-dots button[aria-current] i{width:15px;background:#e798b2}
+:root[data-look=petal] body .page .phone.desktop-mode .dock{background:#ffffffba!important;backdrop-filter:blur(14px);border:1px solid white!important;box-shadow:var(--glow)!important;border-radius:26px!important;padding:9px 6px!important}
+:root[data-look=petal] body .phone .dock .pic-nav svg{width:25px!important;height:25px!important}
+:root[data-look=petal] body .phone .dock button{font-weight:400!important;font-size:10.5px!important}
+:root[data-look=petal] body .phone .dock button.active{color:var(--accent)!important}
+:root[data-look=petal] body .phone .dock button.active .pic-nav{background:#ffeaf2}
+:root[data-look=petal] body :is(.phone,dialog) :is(.primary,.pbtn){border:none!important;background:#ffdfeb!important;color:#85465f!important;box-shadow:0 3px 10px #d68cac12!important}
+:root[data-look=petal] body #screen :is(.wallet-hero,.daily-hero,.period-hero,.shop20-hero,.hero24,.finance-total,.profile-card,.weather-hero){background:linear-gradient(115deg,#fff0f6,#fffbfd 58%,#f6f1ff)!important;border:1px solid #fff!important;box-shadow:var(--glow)!important}
+:root[data-look=petal] body #screen :is(.heading h2,.fresh-view24 h2,.view>h2){font-weight:550;letter-spacing:.04em}
+:root[data-look=petal] body dialog{border:1px solid #fff!important;box-shadow:0 12px 68px #ae75922b!important}
+:root[data-look=petal] body dialog::backdrop{background:#96738924!important}
+:root[data-look=petal] body #screen .wx19.chat-page #messages{background-color:#fff9fc}
+:root[data-look=petal] body #screen .wx19.chat-page #messages .msg.user:not(.sticker37,.wx18-recalled) .bubble:not(.wx19-money-wrap,:has(img,video,.gift-card)){background:#ffeaf2!important}
+:root[data-look=petal] body .phone :is(.api-slot32.active,.api-tabs32 button[aria-current=page],.finance-tabs button.active,.secondary[aria-pressed=true],.shop20-categories button.active,.shop20-tabs button.active){border-color:#ffdee9!important;background:#fff0f6!important}
+@media(max-height:660px){:root[data-look=petal] #screen .petal-label{font-size:11px;margin:0}:root[data-look=petal] #screen .pic-clock small{margin-top:2px;font-size:10px}}
+

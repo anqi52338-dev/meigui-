@@ -1,7 +1,15 @@
 {
   "schema": 1,
-  "latest": 39,
+  "latest": 40,
   "releases": [
+    {
+      "version": 40,
+      "date": "2026-12-22",
+      "notes": [
+        "花瓣轻纱与九款既有主题可在同一列表自由切换",
+        "体验期打开应用自动同步页面，离线沿用本地界面"
+      ]
+    },
     {
       "version": 39,
       "date": "2026-12-22",
@@ -86,7 +94,7 @@
     }
   ],
   "apk": {
-    "url": "https://anqi52338-dev.github.io/meigui-/downloads/rose-phone-android-v39.apk",
-    "sha256": "03a3fbd20fcfedeb080ddbb02ecadbb66641d45b280ad59712620ec29e5dd01f"
+    "url": "https://anqi52338-dev.github.io/meigui-/downloads/rose-phone-android-v40.apk",
+    "sha256": "a56c31c3bff639a6c5ef27aca8c85eee74854a59ed54c9e5a9d1c23afa9d51fa"
   }
 }
