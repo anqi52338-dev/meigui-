@@ -8,19 +8,21 @@
   ['lilac','紫芋星糖','香芋紫','#d5c8ff','#ffdaed','#badbd3','#7357ae'],
   ['pear','青梨花园','新叶绿','#b6e6cf','#fff1af','#a8d290','#28785e']
  ].map(([id,name,note,sky,sun,grass,accent])=>({id,name,note,en:note,meta:sky,swatches:[sky,sun,grass,accent]}));
- T.list=[petal,...original,...picnic];
- T.storageKey='palais.look40';T.fallback='petal';
+ const ribbon=Ribbon41.theme;
+ T.list=[ribbon,petal,...original,...picnic];
+ T.storageKey='palais.look40';T.fallback='ribbon';
  T.mascots=[{id:'dog',name:'吐司狗'},{id:'cat',name:'牛奶猫'},{id:'bunny',name:'棉花兔'}];
  T.mascot=function(store){try{const id=(store||localStorage).getItem(this.mascotKey);if(this.mascots.some(m=>m.id===id))return id}catch{}return 'dog'};
  const apply=T.apply;
- let A,classic;
+ let A,classic,journal;
  T.apply=function(id,doc){
   const active=apply.call(this,id,doc);
   if(!doc)return active;
   const t=this.find(active),root=doc.documentElement;
   classic=original.includes(t);
-  A=t===petal?Petal40:PicnicArt;
-  root.dataset.look=classic?'heritage':t===petal?'petal':'picnic';
+  journal=t===ribbon;
+  A=journal||t===petal?Petal40:PicnicArt;
+  root.dataset.look=classic?'heritage':journal||t===petal?'petal':'picnic';
   doc.getElementById('picnicCSS').media=classic?'not all':'all';
   ['--sky','--sun','--grass','--accent'].forEach((key,i)=>{
    if(classic)root.style.removeProperty(key);else root.style.setProperty(key,t.swatches[i]);
@@ -37,8 +39,8 @@
  openThemePicker=function(after){
   const now=T.current(),pet=T.mascot();
   const item=t=>`<button data-theme-id="${t.id}" aria-pressed="${t.id===now}"><i>${t.swatches.map(color=>`<span style="background:${color}"></span>`).join('')}</i><b>${t.name}</b><small>${t.id===now?'已选':'选择'}</small></button>`;
-  const d=panel(`<div class="palette40"><h2>主题配色</h2>${item(petal)}<h3>经典系列</h3>${original.map(item).join('')}<h3>野餐系列</h3>${picnic.map(item).join('')}
-    <h3>桌面伙伴</h3><div class="pets40">${T.mascots.map(m=>`<button data-mascot-id="${m.id}" aria-pressed="${m.id===pet}">${A.mascot(m.id)}${m.name}</button>`).join('')}</div>
+  const d=panel(`<div class="palette40"><h2>主题配色</h2>${item(ribbon)}${item(petal)}<h3>经典系列</h3>${original.map(item).join('')}<h3>野餐系列</h3>${picnic.map(item).join('')}
+    <h3 class="pets-heading41">桌面伙伴</h3><div class="pets40">${T.mascots.map(m=>`<button data-mascot-id="${m.id}" aria-pressed="${m.id===pet}">${A.mascot(m.id)}${m.name}</button>`).join('')}</div>
     <button class="primary full" id="closeTheme">完成</button></div>`);
   d.querySelectorAll('[data-theme-id],[data-mascot-id]').forEach(b=>b.onclick=()=>{
    const {themeId,mascotId}=b.dataset;
@@ -73,7 +75,7 @@
   <div class="pic-brand">${A.logo}<b>玫瑰小手机</b></div>
   <div class="pic-tools"><button id="picStyle">${A.flower}换主题</button><button id="picShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="13" rx="3"/><path d="M4 16V6Q4 3 7 3H17"/></svg>复制链接</button></div>`);
  $('#picStyle').onclick=theme;$('#picShare').onclick=()=>$('#share').click();
- const app=id=>`<button class="pic-app" data-go="${id}"><span>${A.icon(id)}</span><small>${escapeHtml(desktopApps[id][1])}</small></button>`;
+ const app=id=>`<button class="pic-app" data-go="${id}"><span>${journal?Ribbon41.icon(id):A.icon(id)}</span><small>${escapeHtml(desktopApps[id][1])}</small></button>`;
  const row=ids=>`<div class="pic-row">${ids.map(app).join('')}</div>`;
  const oldDesktop=renderDesktop;
  renderDesktop=function(){
@@ -85,20 +87,20 @@
   wrap.parentNode.querySelector('.desktop-heading').remove();
   wrap.className='pic-pages';
   [...wrap.children].forEach(p=>p.className='pic-sheet');
-  first.innerHTML=`<button class="pic-hero" id="desktopTheme" aria-label="切换桌面主题和伙伴">${A.hero(T.mascot())}<span class="pic-clock"><em class="petal-label">Petit jardin</em><b id="bigTime"></b><small>${desktopDate()}</small></span></button>
+  first.innerHTML=`<button class="pic-hero" id="desktopTheme" aria-label="切换桌面主题和伙伴">${journal?Ribbon41.hero:A.hero(T.mascot())}<span class="pic-clock"><em class="petal-label">${journal?"dear diary":"Petit jardin"}</em><b id="bigTime"></b><small>${desktopDate()}</small></span></button>
    ${row(['wechat','homeland','diary','album'])}<div class="pic-duo"></div>${row(['shop','music','calendar','weather'])}`;
   $('#desktopTheme').onclick=theme;
   time();
   water.className='pic-water';music.className='pic-music';
   $('#picStyle').title='切换桌面主题';
-  water.querySelector('.glass24').outerHTML=A.icon('glass');
-  music.querySelector('.record22').outerHTML=`<i>${A.icon('music')}</i>`;
+  water.querySelector('.glass24').outerHTML=journal?Ribbon41.glass:A.icon('glass');
+  music.querySelector('.record22').outerHTML=journal?'<i class="vinyl41" aria-hidden="true">♥</i>':`<i>${A.icon('music')}</i>`;
   first.querySelector('.pic-duo').append(water,music);
   second.innerHTML=`<div class="pic-planner"></div>${row(['todos','period','expenses','memos'])}${row(['read22','book','memory','stickers'])}`;
   second.querySelector('.pic-planner').append(calendar,tasks);
-  third.innerHTML=`<div class="pic-story"><span>${A.icon('simulator')}</span><div><small>STORY CLUB</small><b>故事放映室</b></div>${A.mascot(T.mascot())}</div>
+  third.innerHTML=`<div class="pic-story"><span>${A.icon('simulator')}</span><div><small>STORY CLUB</small><b>故事放映室</b></div>${journal?Ribbon41.lace:A.mascot(T.mascot())}</div>
    ${row(['forum','simulator','api','settings'])}<div class="pic-forecast"></div>
-   <button class="pic-custom">${A.flower}<b>主题与桌面伙伴</b><span>›</span></button>`;
+   <button class="pic-custom">${A.flower}<b>${journal?"主题配色":"主题与桌面伙伴"}</b><span>›</span></button>`;
   third.querySelector('.pic-forecast').append(weather);
   third.querySelector('.pic-custom').onclick=theme;
   wrap.nextElementSibling.className='pic-dots';
@@ -114,10 +116,10 @@
    const id=b.dataset.tab||({chat:'wechat',contacts:'read22',discover:'memory',wxme:'me'})[b.dataset.wx];
    if(!id)return;
    const prev=b.querySelector('.pic-nav')||b.querySelector('svg')||b.querySelector('span');
-   if(prev)prev.outerHTML=`<i class="pic-nav">${id==="me"?A.mascot(T.mascot()):A.icon(id)}</i>`;
+   if(prev)prev.outerHTML=`<i class="pic-nav">${journal?Ribbon41.nav(b.dataset.wx||id):id==="me"?A.mascot(T.mascot()):A.icon(id)}</i>`;
   });
   const header=screen.querySelector('.heading h2,.view>h2');
-  if(header&&(desktopApps[tab]||tab==='me')&&!header.querySelector('.pic-symbol'))header.insertAdjacentHTML('afterbegin',`<i class="pic-symbol">${A.icon(tab)}</i>`);
+  if(header&&(desktopApps[tab]||tab==='me')&&!header.querySelector('.pic-symbol'))header.insertAdjacentHTML('afterbegin',`<i class="pic-symbol">${journal&&tab==="me"?Ribbon41.nav(tab):A.icon(tab)}</i>`);
  };
  if(tab==='home')render();
 })();

@@ -1,0 +1,67 @@
+/* Ribbon diary shares Petal's spacing and all existing widget controls. */
+:root[data-look][data-theme=ribbon]{
+ --stroke:#644b59;--f-ink:#604954;--f-muted:#917785;--f-line:#fae8ee;
+ --f-soft:#fff0f6;--f-bg:#fffcfe;--f-accent:#b64e76;
+ --glow:0 4px 13px #a1597910,0 1px 2px #c6779d10;
+ --grid41:linear-gradient(#faacc525 1px,transparent 1px),linear-gradient(90deg,#faacc525 1px,transparent 1px);
+ --gingham41:linear-gradient(#fff5 50%,transparent 50%),linear-gradient(90deg,#fff5 50%,transparent 50%);
+ --dots41:radial-gradient(#fffe 1.9px,transparent 2.4px),radial-gradient(#fffe 1.9px,transparent 2.4px);
+}
+:root[data-theme=ribbon] :is(.pets40,.pets-heading41,.pic-land i){display:none!important}
+:root[data-theme=ribbon] .palette40 #closeTheme{margin-top:12px}
+:root[data-theme=ribbon][data-look] .pic-land{background:var(--grid41),linear-gradient(135deg,#fff1f7,#fffcfd 52%,#f6f1ff);background-size:22px 22px,22px 22px,cover}
+:root[data-theme=ribbon][data-look] body .page .phone.desktop-mode{background:var(--grid41),linear-gradient(170deg,#fff9fc,#fffefd 49%,#fff6fa)!important;background-size:18px 18px,18px 18px,cover!important}
+:root[data-theme=ribbon][data-look] #screen .pic-sheet .pic-hero{
+ aspect-ratio:2.18;max-height:26cqh;border:2px solid white;border-radius:22px;
+ background:var(--gingham41),#ffdae8;background-size:24px 24px;box-shadow:0 0 0 1px #f9dde8,var(--glow)
+}
+.paper41{display:block;position:absolute;inset:0;pointer-events:none}
+.paper41:before,.paper41:after{
+ content:"";position:absolute;inset:0 0 auto;height:8px;
+ background:radial-gradient(circle at 50% 22%,#ffdae8 1px,#fffe 1.5px 5.5px,transparent 6px) center top/12px 100% repeat-x
+}
+.paper41:after{top:auto;bottom:0;transform:rotate(180deg)}
+.paper41 .lace41{position:absolute;right:1.5%;top:2%;height:96%;width:48%;object-fit:contain;transform:rotate(8deg);filter:drop-shadow(1px 3px 2px #ae58772b)}
+.paper41 i{position:absolute;color:#ce7994;font:normal 20px/1 Georgia;left:51%;top:17%}
+.paper41 i:first-of-type{top:65%;left:49%;transform:rotate(-16deg);font-size:23px}
+.paper41 i:last-child{left:90%;top:72%;font-size:14px;color:#fff;text-shadow:0 1px 4px #d08099}
+:root[data-theme=ribbon][data-look] #screen .pic-clock{top:50%;left:8%;transform:translateY(-50%);color:#714b5b}
+:root[data-theme=ribbon][data-look] #screen .pic-clock .petal-label{color:#ac5a78;font:italic 17px/1.25 Georgia,serif;letter-spacing:.05em;margin:0;text-transform:none}
+:root[data-theme=ribbon][data-look] #screen .pic-clock #bigTime{font:400 clamp(37px,13cqw,57px)/1.18 "Helvetica Neue",Arial,sans-serif!important;letter-spacing:-.047em}
+:root[data-theme=ribbon][data-look] #screen .pic-clock small{margin:3px 0 0;color:#805263;font-size:12px;letter-spacing:.07em}
+:root[data-theme=ribbon][data-look] #screen .pic-app>span{border:0;border-radius:0;background:none;box-shadow:none}
+.charm41{display:block;width:100%;height:100%;background-image:url(charms41.png);background-repeat:no-repeat;filter:saturate(1.17) contrast(1.04)}
+.charm41.extra41{background-image:url(stickers41.png)}
+/* Isolate the wide or tall stickers from neighbours in the sheet. */
+[data-go=stickers] .extra41{clip-path:inset(20% 1%)}
+[data-go=simulator] .extra41{clip-path:inset(1% 13%)}
+[data-go=read22] .extra41,[data-go=book] .extra41{clip-path:inset(11% 1%)}
+[data-go=forum] .extra41{clip-path:inset(5% 2%)}
+[data-go=memory] .extra41{clip-path:inset(2% 8%)}
+[data-go=expenses] .extra41{clip-path:inset(1% 2%)}
+:root[data-theme=ribbon][data-look] #screen .pic-app{gap:4px}
+:root[data-theme=ribbon][data-look] #screen .pic-app small{font-weight:500;letter-spacing:.06em;color:#654f59}
+:root[data-theme=ribbon][data-look] #screen .pic-sheet .pic-duo .pic-water{background:linear-gradient(135deg,#f1fff9,#def7ee)!important}
+:root[data-theme=ribbon][data-look] #screen .pic-sheet .pic-duo button.pic-music{background:linear-gradient(125deg,#faf8ff,#f0e7ff)!important}
+:root[data-theme=ribbon] #screen .pic-music i.vinyl41{display:grid;place-items:center;border-radius:50%;aspect-ratio:1;color:#da7198;font:normal 12px/1 Arial;box-shadow:0 2px 4px #9067bf33,0 0 0 2px #fffc;background:radial-gradient(#ffeff6 0 28%,white 29% 32%,transparent 33%),conic-gradient(#fff0,#fffa,#fff0 25% 50%,#fff9,#fff0 75%),repeating-radial-gradient(#c4afe2 0 1px,#d8c3f3 1px 3px)}
+:root[data-theme=ribbon] .pic-story .lace41{margin-left:auto;width:22%;max-height:78px;object-fit:contain;transform:rotate(8deg)}
+:root[data-theme=ribbon][data-look] body .page .phone.desktop-mode .dock{background:#fffdfef2!important;border:1px solid #ffe6ef!important;box-shadow:0 4px 19px #d58ca420!important}
+:root[data-theme=ribbon][data-look] body .phone .dock .pic-nav svg{width:23px!important;height:23px!important}
+:root[data-theme=ribbon][data-look] body #screen .wx19 .nav{
+ background:var(--dots41),linear-gradient(#fff0f6,#ffdfec)!important;
+ background-size:26px 26px,26px 26px,cover!important;background-position:0 0,13px 13px,0 0!important;
+ border-bottom:1px solid #ffdae7!important;border-radius:0 0 17px 17px
+}
+:root[data-theme=ribbon][data-look] body #screen .wx19 .nav-t{color:#654553;font-weight:550;font-size:16px}
+:root[data-theme=ribbon] #screen .wx19.chat-page .nav-t:after{
+ content:"";width:24px;height:18px;flex:none;margin-left:4px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 22' fill='none' stroke='%23a9657d' stroke-linecap='round' stroke-width='1.4'%3E%3Cpath d='M16 7C-3 -6 -4 17 16 7C34 -5 36 17 16 7Q14 16 5 20M16 7Q20 16 27 19'/%3E%3C/svg%3E") center/contain no-repeat
+}
+:root[data-theme=ribbon][data-look] body #screen .wx19.chat-page #messages:not(.custom-background):not([style*="url("]){background:#fffdfd url(lace41.png) no-repeat center/24% auto}
+:root[data-theme=ribbon][data-look] body #screen .wx19.chat-page #messages .msg.user:not(.sticker37,.wx18-recalled) .bubble:not(.wx19-money-wrap,:has(img,video,.gift-card)){background:#ffe6ef!important}
+:root[data-theme=ribbon][data-look] body #screen .wx19.chat-page .chat-bar{background:#fff1f6!important;border-top:1px solid #ffe0ec!important;border-radius:16px 16px 0 0}
+@media(max-height:660px){
+ :root[data-theme=ribbon][data-look] #screen .pic-clock #bigTime{font-size:34px!important}
+ :root[data-theme=ribbon][data-look] #screen .pic-clock small{font-size:10px}
+ :root[data-theme=ribbon][data-look] #screen .pic-clock .petal-label{font-size:13px}
+}
