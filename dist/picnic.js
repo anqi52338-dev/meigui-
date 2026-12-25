@@ -94,7 +94,7 @@
   water.className='pic-water';music.className='pic-music';
   $('#picStyle').title='切换桌面主题';
   water.querySelector('.glass24').outerHTML=journal?Ribbon41.glass:A.icon('glass');
-  music.querySelector('.record22').outerHTML=journal?'<i class="vinyl41" aria-hidden="true">♥</i>':`<i>${A.icon('music')}</i>`;
+  music.querySelector('.record22').outerHTML=journal?'<i class="record42" aria-hidden="true"></i>':`<i>${A.icon('music')}</i>`;
   first.querySelector('.pic-duo').append(water,music);
   second.innerHTML=`<div class="pic-planner"></div>${row(['todos','period','expenses','memos'])}${row(['read22','book','memory','stickers'])}`;
   second.querySelector('.pic-planner').append(calendar,tasks);

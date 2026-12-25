@@ -5,7 +5,6 @@
  --glow:0 4px 13px #a1597910,0 1px 2px #c6779d10;
  --grid41:linear-gradient(#faacc525 1px,transparent 1px),linear-gradient(90deg,#faacc525 1px,transparent 1px);
  --gingham41:linear-gradient(#fff5 50%,transparent 50%),linear-gradient(90deg,#fff5 50%,transparent 50%);
- --dots41:radial-gradient(#fffe 1.9px,transparent 2.4px),radial-gradient(#fffe 1.9px,transparent 2.4px);
 }
 :root[data-theme=ribbon] :is(.pets40,.pets-heading41,.pic-land i){display:none!important}
 :root[data-theme=ribbon] .palette40 #closeTheme{margin-top:12px}
@@ -43,13 +42,11 @@
 :root[data-theme=ribbon][data-look] #screen .pic-app small{font-weight:500;letter-spacing:.06em;color:#654f59}
 :root[data-theme=ribbon][data-look] #screen .pic-sheet .pic-duo .pic-water{background:linear-gradient(135deg,#f1fff9,#def7ee)!important}
 :root[data-theme=ribbon][data-look] #screen .pic-sheet .pic-duo button.pic-music{background:linear-gradient(125deg,#faf8ff,#f0e7ff)!important}
-:root[data-theme=ribbon] #screen .pic-music i.vinyl41{display:grid;place-items:center;border-radius:50%;aspect-ratio:1;color:#da7198;font:normal 12px/1 Arial;box-shadow:0 2px 4px #9067bf33,0 0 0 2px #fffc;background:radial-gradient(#ffeff6 0 28%,white 29% 32%,transparent 33%),conic-gradient(#fff0,#fffa,#fff0 25% 50%,#fff9,#fff0 75%),repeating-radial-gradient(#c4afe2 0 1px,#d8c3f3 1px 3px)}
 :root[data-theme=ribbon] .pic-story .lace41{margin-left:auto;width:22%;max-height:78px;object-fit:contain;transform:rotate(8deg)}
 :root[data-theme=ribbon][data-look] body .page .phone.desktop-mode .dock{background:#fffdfef2!important;border:1px solid #ffe6ef!important;box-shadow:0 4px 19px #d58ca420!important}
 :root[data-theme=ribbon][data-look] body .phone .dock .pic-nav svg{width:23px!important;height:23px!important}
 :root[data-theme=ribbon][data-look] body #screen .wx19 .nav{
- background:var(--dots41),linear-gradient(#fff0f6,#ffdfec)!important;
- background-size:26px 26px,26px 26px,cover!important;background-position:0 0,13px 13px,0 0!important;
+ background:linear-gradient(#fff9fc,#ffeaf1)!important;
  border-bottom:1px solid #ffdae7!important;border-radius:0 0 17px 17px
 }
 :root[data-theme=ribbon][data-look] body #screen .wx19 .nav-t{color:#654553;font-weight:550;font-size:16px}
@@ -65,3 +62,95 @@
  :root[data-theme=ribbon][data-look] #screen .pic-clock small{font-size:10px}
  :root[data-theme=ribbon][data-look] #screen .pic-clock .petal-label{font-size:13px}
 }
+
+/* Coordinated stationery widgets. Controls stay in their original DOM order. */
+:root[data-theme=ribbon]{
+ --vine42:url(vine42.png) center/contain no-repeat;
+ --edge42:0 3px 11px #ab6f8912,0 0 0 1px #f1dae38c;
+}
+:root[data-theme=ribbon][data-look] #screen .pic-sheet .pic-duo :is(.pic-water,button.pic-music){
+ box-sizing:border-box;padding:10px 12px!important;display:grid;
+ grid-template-columns:minmax(0,1fr) 31px;grid-template-rows:minmax(0,1fr) 30px;
+ gap:5px;align-content:stretch;align-items:stretch;
+ border-radius:19px!important;border:2px solid white!important;box-shadow:var(--edge42)!important;
+ background:linear-gradient(transparent 52%,#fffc 86%),var(--gingham41),var(--tint42)!important;
+ background-size:100% 100%,15px 15px,15px 15px,auto!important;
+ color:#674d5a;overflow:hidden
+}
+:root[data-theme=ribbon] .pic-water{--tint42:#e2f8ef}
+:root[data-theme=ribbon] .pic-music{--tint42:#f0e7ff}
+:root[data-theme=ribbon] #screen .pic-duo #waterOpen24{display:grid;grid-template-columns:43% minmax(0,1fr);gap:3%;align-items:center;justify-content:stretch}
+:root[data-theme=ribbon] #screen .pic-duo #waterOpen24 span{margin:0;gap:5px}
+:root[data-theme=ribbon] #screen .pic-sheet .pic-duo b{font-size:clamp(12px,3.55cqw,14px);font-weight:550;white-space:nowrap}
+:root[data-theme=ribbon] #screen .pic-sheet .pic-duo .pic-music>span:not(#musicPlay22){display:contents}
+:root[data-theme=ribbon] #screen .pic-sheet .pic-duo .pic-music b{grid-area:1/1/2/-1;align-self:center;margin-left:46%}
+:root[data-theme=ribbon] #screen .pic-sheet .pic-duo .pic-music #songLabel22{grid-area:2/1;align-self:center;margin:0;font-size:12px;line-height:1.35;color:#80658c}
+:root[data-theme=ribbon] #screen .pic-sheet .pic-duo button.pic-music i.record42,
+:root[data-theme=ribbon] #screen .pic-sheet .pic-duo .cup42{
+ width:100%;max-width:66px;aspect-ratio:1;display:block;
+ background:url(duo42.png) left center/200% auto no-repeat;justify-self:center;align-self:center;
+ filter:drop-shadow(0 2px 2px #875b7b1f)
+}
+:root[data-theme=ribbon] #screen .pic-sheet .pic-duo button.pic-music i.record42{
+ grid-area:1/1/2/-1;width:43%;justify-self:start;background-position:98.2% 50%;background-size:200% 100%;
+}
+:root[data-theme=ribbon][data-look] #screen .pic-sheet .pic-duo :is(.pic-water #addWater24,.pic-water #undoWater24,.pic-music #musicPlay22){
+ display:grid;place-items:center;color:#985474;border:1px solid #f5d9e4!important;background:#fff8fb!important;
+ box-shadow:0 2px 3px #bf71900d;line-height:1;min-width:0;height:30px
+}
+:root[data-theme=ribbon][data-look] #screen .pic-sheet .pic-music #musicPlay22{width:30px;grid-area:2/2}
+@media(max-height:660px){
+ :root[data-theme=ribbon][data-look] #screen .pic-sheet .pic-duo :is(.pic-water,button.pic-music){padding:6px 8px!important}
+ :root[data-theme=ribbon] #screen .pic-sheet .pic-duo :is(.cup42,button.pic-music i.record42){max-width:47px}
+}
+@media(prefers-reduced-motion:reduce){
+ :root[data-theme=ribbon] .pic-music.playing i{animation:none}
+}
+/* Keep flowers out of chats, games and form controls. */
+:root[data-theme=ribbon] body #screen>.view:not(.wx19,.chat-page)>.heading:not(.compact):first-of-type{
+ gap:8px;align-items:center
+}
+:root[data-theme=ribbon] body #screen>.view:not(.wx19,.chat-page)>.heading:not(.compact):first-of-type:after{
+ content:"";display:block;pointer-events:none;flex:1 1 0;max-width:140px;min-width:0;height:48px;
+ background:var(--vine42);margin-left:auto
+}
+:root[data-theme=ribbon] #screen .pic-sheet .pic-planner .month-widget{
+ background:url(vine42.png) center -5px/96px auto no-repeat,linear-gradient(#fff6fa,#fff) !important;
+ box-shadow:var(--edge42)!important
+}
+:root[data-theme=ribbon] #screen .view :is(.shop20-hero,.weather-detail){
+ background:linear-gradient(115deg,#fff9fb,#fff,#fff7fb);border:1px solid #ffe3ed;
+ box-shadow:var(--glow);border-radius:22px;color:#775364
+}
+:root[data-theme=ribbon] #screen .weather-view .weather-detail{
+ background:url(vine42.png) bottom center/154px auto no-repeat,linear-gradient(#f6f4ff,#fffafd 75%);
+ padding-bottom:48px
+}
+:root[data-theme=ribbon] #screen .shop20-hero{position:relative}
+:root[data-theme=ribbon] #screen .shop20-hero:after{
+ content:"";position:absolute;right:9px;top:-8px;width:43px;height:43px;
+ background:url(lace41.png) center/contain no-repeat;transform:rotate(12deg);pointer-events:none
+}
+/* A separate floral frame leaves all seven columns, holidays and event dots clickable. */
+.flower-calendar42{display:contents}
+:root[data-theme=ribbon] body #screen .view .flower-calendar42{
+ display:block;position:relative;margin:0 -12px 14px;padding:36px 23px 46px;
+ background:linear-gradient(#fffafd,#fff 35%,#fff 80%,#fffbfd);
+ border-radius:38px;box-shadow:0 3px 16px #cb97ab14
+}
+:root[data-theme=ribbon] .flower-calendar42:before{
+ content:"";position:absolute;inset:0;border-image:url(frame42.png) 22% / 56px stretch;pointer-events:none
+}
+:root[data-theme=ribbon] #screen .flower-calendar42 .month-nav{margin:0 8% 12px;position:relative}
+:root[data-theme=ribbon] #screen .flower-calendar42 .month-nav strong{font:550 16px/1.4 var(--t-font);letter-spacing:.05em;color:#96546d}
+:root[data-theme=ribbon] #screen .flower-calendar42 .calendar-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px 2px}
+:root[data-theme=ribbon] #screen .flower-calendar42 .weekday{color:#a0637e;font-size:12px;margin-bottom:5px}
+:root[data-theme=ribbon] #screen .flower-calendar42 .day{
+ min-width:0;padding:1px;min-height:43px!important;height:auto;border-radius:13px;
+ font:500 14px/1.3 var(--t-font);color:#624957
+}
+:root[data-theme=ribbon] #screen .flower-calendar42 .day.today{border:1px dashed #e891aa}
+:root[data-theme=ribbon] #screen .flower-calendar42 .day.selected{
+ color:#854261;background:#ffdeea;box-shadow:inset 0 0 0 1px #ffcbdd
+}
+:root[data-theme=ribbon] #screen .flower-calendar42 .wx18-holiday{font-size:10px;color:#a14263}

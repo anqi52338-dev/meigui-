@@ -25,6 +25,6 @@ const Ribbon41=(()=>{
  const nav=id=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[id==='wxme'?'me':id]+'"/></svg>';
  const lace='<img class="lace41" alt="" src="lace41.png">';
  const hero='<span class="paper41" aria-hidden="true">'+lace+'<i>♡</i><i>✧</i><i>✦</i></span>';
- const glass='<svg viewBox="0 0 60 68" fill="none" aria-hidden="true"><path d="M30 40 43 5h10" stroke="#87bfb5" stroke-width="3.2" stroke-linecap="round"/><path d="M9 16H51L46 58Q46 62 41 62H19Q14 62 14 58Z" stroke="#94c6ba" stroke-width="1.6" fill="#fffc"/><path d="M13 31Q20 27 30 31T47 31L44 56Q44 59 40 59H20Q16 59 16 56Z" fill="#a6e5d7"/><path d="M30 51C13 40 27 36 30 41C33 36 47 40 30 51" fill="white"/><path d="M8 16H52" stroke="#94c6ba" stroke-width="3" stroke-linecap="round"/></svg>';
+ const glass='<i class="cup42" aria-hidden="true"></i>';
  return {theme,icon,nav,lace,hero,glass};
 })();
