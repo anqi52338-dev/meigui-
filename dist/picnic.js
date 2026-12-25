@@ -38,8 +38,16 @@
  const theme=()=>openThemePicker(()=>{if(tab==='home'||tab==='me')render()});
  openThemePicker=function(after){
   const now=T.current(),pet=T.mascot();
-  const item=t=>`<button data-theme-id="${t.id}" aria-pressed="${t.id===now}"><i>${t.swatches.map(color=>`<span style="background:${color}"></span>`).join('')}</i><b>${t.name}</b><small>${t.id===now?'已选':'选择'}</small></button>`;
-  const d=panel(`<div class="palette40"><h2>主题配色</h2>${item(ribbon)}${item(petal)}<h3>经典系列</h3>${original.map(item).join('')}<h3>野餐系列</h3>${picnic.map(item).join('')}
+  const item=t=>{
+   const [a,b,c,d=b]=t.swatches;
+   const art=t===ribbon?Ribbon41.lace:t===petal?Petal40.hero(pet):picnic.includes(t)?PicnicArt.hero(pet):'<i class="paperMoon43"></i>';
+   return `<button type="button" data-theme-id="${t.id}" aria-pressed="${t.id===now}" style="--sky:${a};--sun:${b};--grass:${c};--sample:${d}">
+    <span class="scene43" aria-hidden="true">${art}</span>
+    <b>${t.name}</b><span class="colors43" aria-hidden="true">${t.swatches.map(color=>`<i style="background:${color}"></i>`).join('')}</span>
+    ${t.id===now?'<span class="chosen43">使用中</span>':''}</button>`;
+  };
+  const album=items=>'<div class="album43">'+items.map(item).join('')+'</div>';
+  const d=panel(`<div class="palette40 albumTheme43"><h2>主题配色</h2>${album([ribbon,petal])}<h3>经典系列</h3>${album(original)}<h3>野餐系列</h3>${album(picnic)}
     <h3 class="pets-heading41">桌面伙伴</h3><div class="pets40">${T.mascots.map(m=>`<button data-mascot-id="${m.id}" aria-pressed="${m.id===pet}">${A.mascot(m.id)}${m.name}</button>`).join('')}</div>
     <button class="primary full" id="closeTheme">完成</button></div>`);
   d.querySelectorAll('[data-theme-id],[data-mascot-id]').forEach(b=>b.onclick=()=>{
@@ -95,6 +103,12 @@
   $('#picStyle').title='切换桌面主题';
   water.querySelector('.glass24').outerHTML=journal?Ribbon41.glass:A.icon('glass');
   music.querySelector('.record22').outerHTML=journal?'<i class="record42" aria-hidden="true"></i>':`<i>${A.icon('music')}</i>`;
+  if(journal){
+   const add=water.querySelector('#addWater24'),undo=water.querySelector('#undoWater24');
+   const glyph=path=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
+   add.innerHTML=glyph('M12 5v14M5 12h14')+'加一杯';
+   undo.innerHTML=glyph('M8 4 3 9l5 5M4 9h10a6 6 0 1 1 0 12h-3');
+  }
   first.querySelector('.pic-duo').append(water,music);
   second.innerHTML=`<div class="pic-planner"></div>${row(['todos','period','expenses','memos'])}${row(['read22','book','memory','stickers'])}`;
   second.querySelector('.pic-planner').append(calendar,tasks);
@@ -106,6 +120,36 @@
   wrap.nextElementSibling.className='pic-dots';
   wrap.scrollLeft=desktopPage*wrap.clientWidth;
 
+ };
+ // Move the existing controls so their handlers and confirmations stay intact.
+ const originalMe=renderMe;
+ renderMe=function(){
+  originalMe();
+  const view=screen.querySelector('.view');
+  if(!view)return;
+  view.classList.add('account43');
+  const fonts=view.querySelector('#openFonts');
+  const fontSize=[...view.querySelectorAll('.menu-button')].find(b=>b.onclick===typography27);
+  const group=(id,name,items)=>{
+   const area=document.createElement('section');
+   area.className='settings43 '+id;
+   area.setAttribute('aria-labelledby',id);
+   area.innerHTML='<h3 id="'+id+'">'+name+'</h3><div></div>';
+   view.append(area);
+   for(const item of items)if(item)area.lastChild.append(item);
+   return area;
+  };
+  const find=selector=>view.querySelector(selector);
+  const backup=find('#exportData');
+  backup.innerHTML='一键搬家 <span>导出 / 导入全部数据 ›</span>';
+  const install=[...view.querySelectorAll('.menu-button')].find(b=>b.onclick===install27);
+  group('appearance43','外观与字体',[find('#openTheme'),fonts,fontSize,find('[data-update31]')]);
+  const data=group('storage43','数据管理',[backup,find('#clearKey'),find('.reset26')]);
+  if(install)view.append(install);
+  const note=find('.section-note');
+  if(note)data.append(note);
+  const notice=find('.notice');
+  if(notice)data.querySelector('h3').after(notice);
  };
  const dock=configureDock;
  configureDock=function(){

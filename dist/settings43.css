@@ -1,0 +1,135 @@
+/* Reserve a dedicated action row independently of font scaling and cup width. */
+:root[data-theme=ribbon][data-look] body #screen .pic-sheet .pic-duo .pic-water{
+ grid-template-columns:minmax(0,1fr) 34px;grid-template-rows:minmax(54px,1fr) 34px;
+ gap:6px;min-height:118px;padding:9px!important;align-items:stretch
+}
+:root[data-theme=ribbon] body #screen .pic-sheet .pic-duo button.pic-music{min-height:118px}
+:root[data-theme=ribbon] body #screen .pic-sheet .pic-duo .pic-water #waterOpen24{
+ grid-area:1/1/2/-1;min-height:0;min-width:0;padding:0;grid-template-columns:38% minmax(0,1fr);gap:5%
+}
+:root[data-theme=ribbon] body #screen .pic-sheet .pic-duo .pic-water .cup42{width:auto;height:100%;max-width:100%;max-height:60px;background-size:auto 100%;background-position:15% center}
+:root[data-theme=ribbon] body #screen .pic-duo #waterOpen24 span{min-width:0;gap:3px;line-height:1.2}
+:root[data-theme=ribbon] body #screen .pic-duo #waterOpen24 #cups24{margin:0;font-size:14px;line-height:1.2;white-space:nowrap}
+:root[data-theme=ribbon][data-look] body #screen .pic-sheet .pic-duo .pic-water :is(#addWater24,#undoWater24){
+ position:static;display:flex;justify-content:center;align-items:center;gap:3px;box-sizing:border-box;
+ height:34px;width:100%;padding:0;margin:0;min-width:0;line-height:1.15;letter-spacing:0;
+ font-size:12px!important;white-space:nowrap;border-radius:18px;
+}
+:root[data-theme=ribbon] body #screen .pic-duo .pic-water #addWater24{grid-area:2/1}
+:root[data-theme=ribbon] body #screen .pic-duo .pic-water #undoWater24{grid-area:2/2}
+:root[data-theme=ribbon] body #screen .pic-sheet .pic-water :is(#addWater24,#undoWater24) svg{position:static;flex:0 0 15px;width:15px;height:15px;transform:none}
+@media(max-width:340px){
+ :root[data-theme=ribbon][data-look] body #screen .pic-sheet .pic-duo .pic-water{padding:7px!important;gap:4px}
+ :root[data-theme=ribbon][data-look] body #screen .pic-sheet .pic-duo .pic-water #addWater24{gap:1px}
+}
+
+/* Native checkboxes retain keyboard interaction and label activation. */
+:root[data-theme] body #screen .api-page32 label.check{
+ display:flex!important;flex-direction:row;align-items:center;gap:12px;justify-content:space-between;
+ padding:12px 1px;min-height:44px;line-height:1.55;text-align:left;cursor:pointer
+}
+:root[data-theme] body #screen .api-page32 label.check input[type=checkbox]{
+ appearance:none!important;-webkit-appearance:none!important;order:2;display:block;
+ width:44px!important;min-width:44px!important;max-width:44px;height:26px!important;min-height:26px!important;
+ flex:0 0 44px;box-sizing:border-box;cursor:pointer;padding:0!important;margin:0!important;
+ border:1px solid #00000009!important;border-radius:20px!important;
+ background:radial-gradient(circle 10px at center,#fff 96%,transparent 100%) left 2px center/20px 20px no-repeat,#d7cfd6!important;
+ box-shadow:inset 0 1px 3px #48233a16!important;transition:background-position .2s,background-color .2s
+}
+:root[data-theme] body #screen .api-page32 label.check input[type=checkbox]:checked{
+ background-color:var(--f-accent,#cd7594)!important;background-position:right 2px center!important
+}
+:root[data-theme=ribbon] body #screen .api-page32 label.check input[type=checkbox]:checked{background-color:#e78dab!important}
+:root[data-theme] body #screen .api-page32 label.check input[type=checkbox]:focus-visible{outline:2px solid var(--f-accent);outline-offset:3px}
+:root[data-theme] body #screen .api-slots32{gap:8px;align-items:stretch;margin-bottom:12px}
+:root[data-theme] body #screen .api-slot32{border-radius:18px;padding:5px 4px 8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px}
+:root[data-theme] body #screen .api-slot32>button:first-child{display:block;font-size:12px!important;font-weight:600;line-height:1.4;padding:2px 0;min-height:38px;cursor:pointer}
+:root[data-theme] body #screen .api-slot32.active>button:first-child span{display:block;font-size:11px!important;letter-spacing:.05em;color:inherit;white-space:nowrap}
+:root[data-theme] body #screen .api-slot32 small{width:100%;font-size:11px;opacity:.85}
+:root[data-theme] body #screen .api-slot32 button.slotEdit43{
+ display:inline-flex;align-items:center;justify-content:center;gap:3px;max-width:100%;width:86%;
+ min-height:32px;border:0!important;box-shadow:none!important;border-radius:18px;padding:4px 1px;
+ font:500 12px/1.3 var(--t-font);font-size:12px!important;letter-spacing:0;white-space:nowrap;
+ color:var(--f-accent,#a65178)!important;background:var(--f-soft,#fff1f7)!important;cursor:pointer
+}
+:root[data-theme] body #screen .api-slot32 .slotEdit43 svg{width:14px;height:14px}
+:root[data-theme] body #screen .api-slot32 button.slotEdit43[aria-pressed=true]{background:#ae577c!important;color:white!important}
+:root[data-theme=ribbon] body #screen .api-slot32.active{background:linear-gradient(#ffeaf2,#fff9fc)!important;border-color:#f3bcd2!important}
+
+/* Profile header and grouped settings. */
+.account43 .profileVine43{height:86px;background:url(vine42.png) center/100% auto no-repeat;max-width:345px;margin:0 auto -7px;position:relative;pointer-events:none;z-index:1}
+:root[data-theme] body #screen .account43{padding-top:0!important}
+:root[data-theme] body #screen .account43 .profile-card{margin-top:0;position:relative}
+:root[data-theme=ribbon] body #screen .account43 .profile-card{background:linear-gradient(#fffcfd,#fff4f8)!important;box-shadow:none!important;border:0!important;padding:13px 25px 20px}
+:root[data-theme=ribbon] #screen .account43 .profile-card:before,
+:root[data-theme=ribbon] #screen .account43 .profile-card:after{content:"";position:absolute;pointer-events:none}
+:root[data-theme=ribbon] #screen .account43 .profile-card:before{width:45px;height:100%;top:0;left:0;background:url(frame42.png) left center/171px 100% no-repeat;mask-image:linear-gradient(90deg,black 50%,transparent)}
+:root[data-theme=ribbon] #screen .account43 .profile-card:after{width:63px;height:63px;bottom:-8px;right:-6px;transform:rotate(13deg);background:url(lace41.png) center/contain no-repeat}
+:root[data-theme] #screen .account43 .profile-card h3{overflow-wrap:anywhere}
+:root[data-theme] #screen .account43 .settings43{margin:21px 0 14px;position:relative}
+:root[data-theme] #screen .account43 .settings43 h3{font:600 15px/1.5 var(--t-font);margin:0 4px 9px;letter-spacing:.06em}
+:root[data-theme] #screen .account43 .settings43>div{border-radius:19px;overflow:hidden;border:1px solid var(--f-line,#f5e5eb);background:var(--t-card,#fff)}
+:root[data-theme] body #screen .account43 .settings43 .menu-button{
+ width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;
+ padding:13px 15px!important;margin:0!important;border:none!important;border-radius:0!important;
+ box-shadow:none!important;text-align:left;font-weight:500;line-height:1.45;background:transparent!important
+}
+:root[data-theme] body #screen .account43 .settings43 .menu-button+.menu-button{border-top:1px solid var(--f-line,#f5e5eb)!important}
+:root[data-theme] body #screen .account43 .settings43 .menu-button span{font-size:12px;opacity:.8;text-align:right}
+:root[data-theme] body #screen .account43 .settings43 .menu-button:active{background:var(--f-soft)!important}
+:root[data-theme] body #screen .account43 .settings43 .reset26{color:#b6435e!important}
+:root[data-theme] #screen .account43 .settings43 .notice{font-size:12px;line-height:1.6;padding:0 4px;margin:0 0 10px;background:none;border:0}
+:root[data-theme=ribbon] body #screen .account43 .appearance43>div{background:linear-gradient(110deg,#fff,#fff7fb)}
+:root[data-theme=ribbon] #screen .account43 .appearance43 h3:after{content:"";display:inline-block;vertical-align:middle;width:31px;height:25px;background:url(charms41.png) 67% 0/400% auto no-repeat;margin-left:8px;transform:rotate(9deg)}
+:root[data-theme=ribbon] #screen .account43 .storage43:after{content:"";display:block;height:44px;background:url(vine42.png) center/140px auto no-repeat;transform:rotate(-5deg)}
+
+/* Paper snapshots with theme-specific artwork and a small strip of washi. */
+:root[data-look] .albumTheme43 .album43{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 13px;padding:8px 4px 5px}
+:root[data-look] .albumTheme43 .album43 button[data-theme-id]{
+ display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;position:relative;
+ gap:6px;min-width:0;padding:7px 7px 10px;margin:0;border:1px solid #efdfe6;background:#fffdfb;
+ border-radius:5px 5px 9px 5px;box-shadow:0 4px 8px #7b415416;color:#64485a;
+ transform:rotate(-1.6deg);cursor:pointer;transition:transform .2s
+}
+:root[data-look] .albumTheme43 .album43 button:nth-child(even){transform:rotate(1.6deg)}
+:root[data-look] .albumTheme43 .album43 button[aria-pressed=true]{border-color:#d7749a;box-shadow:0 0 0 1px #d7749a,0 5px 12px #dd8ba92b}
+:root[data-look] .albumTheme43 .album43 button:active{transform:rotate(0deg) scale(.96)}
+.album43 button:before{content:"";position:absolute;top:-6px;width:36%;height:13px;transform:rotate(-4deg);background:repeating-linear-gradient(45deg,#fff7 0 4px,transparent 4px 8px),var(--sun);opacity:.8;z-index:1}
+.album43 .scene43{position:relative;width:100%;height:74px;overflow:hidden;display:grid;place-items:center;background:var(--sky);border-radius:3px;pointer-events:none}
+.album43 .scene43 svg{display:block;width:100%;height:auto}
+.album43 [data-theme-id=ribbon] .scene43{background:linear-gradient(#fff5 50%,transparent 50%),linear-gradient(90deg,#fff5 50%,transparent 50%),#ffdae8;background-size:12px 12px}
+.album43 .lace41{width:66px;transform:rotate(8deg)}
+.album43 .colors43{display:flex;justify-content:center;gap:4px}
+:root[data-look] .album43 .colors43 i{width:11px;height:11px;border:1px solid #70445212;border-radius:50%;padding:0}
+.album43 .chosen43{position:absolute;top:12px;right:5px;color:white;background:#a84e73;border-radius:9px 0 0 9px;padding:3px 6px;font-size:10px;line-height:1.2}
+.album43 .paperMoon43{width:100%;height:100%;display:block!important;position:relative;background:radial-gradient(circle at 32% 38%,var(--grass) 0 11%,transparent 12%),linear-gradient(155deg,var(--sky),var(--sun))}
+.album43 .paperMoon43:before,.album43 .paperMoon43:after{content:"";position:absolute;bottom:-42%;border-radius:50%;width:115%;height:96%;background:var(--sun);left:-35%;transform:rotate(15deg)}
+.album43 .paperMoon43:after{left:25%;transform:rotate(-18deg);background:var(--grass);opacity:.85}
+.album43 [data-theme-id=night] .paperMoon43{background:radial-gradient(circle at 27% 31%,#302857 0 9%,transparent 10%),radial-gradient(circle at 30% 34%,#fff4bd 0 10%,transparent 11%),radial-gradient(#fffc 1px,transparent 1.5px) 5px 3px/27px 24px,linear-gradient(var(--sky),var(--sun))}
+.album43 [data-theme-id=soda] .paperMoon43{background:radial-gradient(circle at 65% 40%,white 9%,transparent 10%),radial-gradient(circle at 77% 18%,white 3%,transparent 4%),linear-gradient(var(--sky),var(--sun))}
+.album43 [data-theme-id=macaron] .paperMoon43{background:url(lace41.png) center/56px no-repeat,#fff3f8}
+.album43 [data-theme-id=macaron] .paperMoon43:before,.album43 [data-theme-id=macaron] .paperMoon43:after{display:none}
+.album43 [data-theme-id=classic] .paperMoon43{background:url(vine42.png) center/96% auto no-repeat,linear-gradient(135deg,#ffedf3,var(--sky))}
+.album43 [data-theme-id=classic] .paperMoon43:before,.album43 [data-theme-id=classic] .paperMoon43:after{display:none}
+/* Let each page carry one ornament without taking space from its controls. */
+:root[data-theme=ribbon] .account43 #exportData span{flex:0 1 auto}
+:root[data-theme=ribbon] .account43 #exportData{white-space:nowrap}
+:root[data-theme=ribbon] body .phone:is([data-app=shop],[data-app=weather],[data-app=diary],[data-app=music],[data-app=api]) #screen>.view>.heading:not(.compact):first-of-type:after{display:none}
+:root[data-theme=ribbon] body .phone[data-app=diary] #screen .fresh-view24 .card24:first-of-type,
+:root[data-theme=ribbon] body .phone[data-app=diary] #screen .fresh-view24 .card24:has(.grid24){position:relative}
+:root[data-theme=ribbon] .phone[data-app=diary] #screen .card24:has(.grid24):before{
+ content:"";position:absolute;right:4px;top:-39px;width:70px;height:46px;
+ background:url(lace41.png) right center/contain no-repeat;transform:rotate(12deg);pointer-events:none
+}
+:root[data-theme=ribbon] .phone[data-app=shop] #screen .shop20-hero:before{
+ content:"";position:absolute;left:-8px;bottom:-9px;width:83px;height:36px;
+ background:url(frame42.png) bottom left/147px 147px no-repeat;mask-image:linear-gradient(90deg,black 75%,transparent);pointer-events:none
+}
+:root[data-theme=ribbon] .phone[data-app=api] #screen .api-section-title{position:relative}
+:root[data-theme=ribbon] .phone[data-app=api] #screen .api-section-title:after{
+ content:"";position:absolute;pointer-events:none;width:58px;height:32px;right:-3px;top:-11px;
+ background:url(frame42.png) right top/156px 156px no-repeat;mask-image:linear-gradient(230deg,black 45%,transparent 80%)
+}
+:root[data-theme=ribbon] .phone:is([data-app=music],[data-app=memos],[data-app=diary],[data-app=expenses],[data-app=book]) #screen>.view:after{
+ content:"";display:block;height:54px;margin:12px auto;background:url(vine42.png) center/155px auto no-repeat;pointer-events:none
+}
