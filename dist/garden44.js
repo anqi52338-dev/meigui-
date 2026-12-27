@@ -26,15 +26,9 @@
   const ticket=serial;
   screen.innerHTML='<div class="garden44 wait44"><button>返回手机桌面</button></div>';
   screen.querySelector('.wait44 button').onclick=()=>go('home');
-  const outfits=Wardrobe45.atlas().catch(()=>null);
-  engine().then(async T=>{
-   const atlas=await Promise.race([outfits,new Promise(resolve=>setTimeout(()=>resolve(null),1400))]);
+  Promise.all([engine(),Wardrobe45.atlas()]).then(([T,atlas])=>{
    if(ticket!==serial||tab!=='homeland')return;
    active=game(T,atlas);active.start();
-   if(!atlas)outfits.then(img=>{
-    if(ticket!==serial||!active)return;
-    if(img)active.setAtlas(img);else toast('衣橱图片未加载，点衣架重试');
-   });
   }).catch(err=>{
    if(ticket!==serial||tab!=='homeland')return;
    console.warn('家园 3D',err);unavailable();
@@ -119,13 +113,13 @@
   function person(id,look){
    const custom=mediaCache.get('chibi:'+id);
    if(custom)return Wardrobe45.photo(T,scene,custom,()=>{dirty=true});
-   return atlas?Wardrobe45.create(T,scene,atlas,look,homeland.paper45===true):art.actor(scene,look);
+   return Wardrobe45.create(T,scene,atlas,look);
   }
   function people(){
    const guests=living.guests.filter(id=>roles.some(r=>r.id===id)).slice(0,4);
    const looks=['me',...guests].map(id=>DollV17.defaults(id)),pet=homeland.pet?.kind;
    const uploads=['me',...guests].map(id=>mediaCache.get('chibi:'+id));
-   const key=JSON.stringify([guests,looks,pet,homeland.paper45,!!atlas]);
+   const key=JSON.stringify([guests,looks,pet]);
    if(cast?.key===key&&uploads.every((value,i)=>value===cast.uploads[i]))return;
    for(let i=layout.props.length-1;i>=0;i--)if(layout.props[i][0]==='visitor')layout.props.splice(i,1);
    cast={key,uploads};dropPeople();
@@ -300,19 +294,12 @@
   };
   function wardrobe(){
    halt();context();
-   if(!atlas)Wardrobe45.atlas().then(img=>{if(!abort.signal.aborted){atlas=img;refresh()}}).catch(e=>toast(e.message));
    const ids=['me',...roles.map(r=>r.id)];
    const d=homePanel(`<div class="closet45">
     <h2>我的衣橱</h2>
-    <div class="modes45"><button aria-pressed="${!homeland.paper45}">立体穿搭</button><button aria-pressed="${!!homeland.paper45}">原画穿搭</button></div>
-    <p>${homeland.paper45?'保留原画细节，人物正面显示，走路时会迈步。':'人物跟随方向转身，衣服按身形贴合，背面和侧面会有简化。'}</p>
+    <p>选择你或好友，搭配发型、表情和衣服。</p>
     <div class="closetList45">${ids.map((id,i)=>`<button>${chibiAvatar(id)}<strong>${escapeHtml(i?roles[i-1].name:profile.name)}</strong><small>${!i?'我':living.guests.includes(id)?'做客中':'好友'} · 换装 ›</small></button>`).join('')}</div>
    </div>`);
-   d.querySelectorAll('.modes45 button').forEach((b,i)=>b.onclick=()=>{
-    const old=homeland.paper45;homeland.paper45=!!i;
-    if(!homeStore()){homeland.paper45=old;return}
-    refresh();d.close();toast(i?'已切换为原画穿搭':'已切换为立体穿搭');
-   });
    d.querySelectorAll('.closetList45 button').forEach((b,i)=>b.onclick=()=>openChibiEditor(ids[i]));
   }
   hanger.onclick=wardrobe;
@@ -338,7 +325,7 @@
   function tap(ev){
    const r=canvas.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;
    for(const a of actors){
-    const v=a.root.position.clone();v.y=a.pet?.55:1.18;v.project(camera);
+    const v=a.root.position.clone();v.y=a.pet?.55:1.94;v.project(camera);
     if(Math.hypot((v.x+1)*width/2-x,(1-v.y)*height/2-y)<Math.max(23,width/view*.72)){
      halt();if(a.pet)openHomePanel('pet');else guest(a.id);return;
     }
@@ -386,7 +373,7 @@
    }
    for(const a of [hero,...actors]){
     if(!a.chip)continue;
-    const at=a.root.position.clone();at.y=homeland.paper45?4.27:3.38;
+    const at=a.root.position.clone();at.y=4.27;
     at.project(camera);const left=(at.x+1)*width/2,top=(1-at.y)*height/2;
     a.chip.style.left=W.clamp(left,84,width-84)+'px';
     a.chip.style.top=W.clamp(top,163,height-130)+'px';
@@ -396,7 +383,7 @@
     // Hide only the chip covering the player; the contextual action stays available.
     const dx=Math.abs(p.x-m.at.x),dy=(p.z-m.at.z)*.678+(m.at.y-1.16)*.735;
     const radius=m.id.startsWith('plot')?11:23;
-    if(dx<.74+radius*view/width&&Math.abs(dy)<(homeland.paper45?2.03:1.12)+12*view/width)m.b.hidden=true;
+    if(dx<.74+radius*view/width&&Math.abs(dy)<2.03+12*view/width)m.b.hidden=true;
    }
    q('.ate44').hidden=!eating;
    if(eating)project(q('.ate44'),new T.Vector3(p.x,3.5-(heartEnd-now)*.00026,p.z));
@@ -447,7 +434,7 @@
    start(){
     const state=homeland.garden44;
     build(state?.inside===true,state);size();bind();observer.observe(el);draw(performance.now());anim=requestAnimationFrame(tick);
-   },refresh,setAtlas(img){atlas=img;refresh()},
+   },refresh,
    destroy(){
     cancelAnimationFrame(anim);abort.abort();observer.disconnect();save();
     dropPeople();release(scene);sun?.shadow.dispose();art.dispose();renderer.dispose();renderer.forceContextLoss();
