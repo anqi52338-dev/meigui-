@@ -33,24 +33,31 @@
   const ticket=serial;
   screen.innerHTML='<div class="garden44 wait44"><button>先玩经典家园</button></div>';
   screen.querySelector('.wait44 button').onclick=()=>switchMode('classic');
-  engine().then(T=>{
+  const outfits=Wardrobe45.atlas().catch(()=>null);
+  engine().then(async T=>{
+   const atlas=await Promise.race([outfits,new Promise(resolve=>setTimeout(()=>resolve(null),1400))]);
    if(ticket!==serial||tab!=='homeland')return;
-   active=game(T);active.start();
+   active=game(T,atlas);active.start();
+   if(!atlas)outfits.then(img=>{
+    if(ticket!==serial||!active)return;
+    if(img)active.setAtlas(img);else toast('衣橱图片未加载，点衣架重试');
+   });
   }).catch(err=>{
    if(ticket!==serial||tab!=='homeland')return;
    console.warn('家园 3D',err);switchMode('classic');toast('暂时无法开启 3D，已打开经典家园');
   });
  };
- function game(T){
+ function game(T,atlas){
   screen.innerHTML=`<section class="garden44" aria-label="3D 家园">
    <canvas aria-label="点地面走动，点菜地种菜，点餐桌吃饭"></canvas>
    <div class="tags44"></div><div class="hud44">
    <button aria-label="返回手机桌面">‹</button><span><b></b><small></small></span>
+   <button aria-label="打开衣橱" class="hanger45"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 6.8a2.6 2.6 0 1 1 3.9 2.3Q12 9.8 12 11L2.7 17q-1.5 1.5.7 1.5h17.2q2.2 0 .7-1.5L12 11"/></svg></button>
    <button aria-label="调整视野">−</button><button aria-label="家园菜单">•••</button></div>
    <button class="stick44" aria-label="拖动摇杆行走"><i></i></button>
    <button class="act44"></button><span class="ate44" hidden>♥</span></section>`;
   const el=screen.querySelector('.garden44'),q=s=>el.querySelector(s),canvas=q('canvas');
-  const [back,zoom,more]=el.querySelectorAll('.hud44 button'),stick=q('.stick44'),act=q('.act44');
+  const [back,hanger,zoom,more]=el.querySelectorAll('.hud44 button'),stick=q('.stick44'),act=q('.act44');
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});
   renderer.setPixelRatio(Math.min(1.65,devicePixelRatio||1));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
@@ -65,7 +72,7 @@
   function size(){
    width=el.clientWidth;height=el.clientHeight;if(!width||!height)return;
    renderer.setSize(width,height,false);
-   view=Math.max((inside?[7.35,11.3,6]:[10.2,14.9,7.3])[zoomLevel],width/height*10);
+   view=Math.max((inside?[7.35,11.3,4.8]:[10.2,14.9,5.3])[zoomLevel],width/height*10);
    camera.left=-view/2;camera.right=view/2;camera.top=view*height/width/2;camera.bottom=-camera.top;
    camera.updateProjectionMatrix();dirty=true;
   }
@@ -81,7 +88,7 @@
   }
   function halt(){path=[];dest='';target=null;reset()}
   function build(room,initial){
-   halt();release(scene);sun?.shadow.dispose();inside=room;size();layout=W.world(room);
+   halt();dropPeople();release(scene);sun?.shadow.dispose();inside=room;size();layout=W.world(room);
    scene=new T.Scene();scene.background=new T.Color(room?0xffedf1:0xc8edb1);
    scene.add(new T.HemisphereLight(0xfffaff,0xffecdc,1.85));
    sun=new T.DirectionalLight(0xfff6eb,1.88);sun.position.set(-6,11,5);sun.castShadow=true;
@@ -110,20 +117,31 @@
    });
    refresh();
   }
+  function dropPeople(){
+   for(const a of [hero,...actors])if(a){if(a.dispose)a.dispose();else a.root.removeFromParent()}
+   actors=[];hero=null;
+  }
+  function person(id,look){
+   const custom=mediaCache.get('chibi:'+id);
+   if(custom)return Wardrobe45.photo(T,scene,custom,()=>{dirty=true});
+   return atlas?Wardrobe45.create(T,scene,atlas,look,homeland.paper45===true):art.actor(scene,look);
+  }
   function people(){
    const guests=living.guests.filter(id=>roles.some(r=>r.id===id)).slice(0,4);
    const looks=['me',...guests].map(id=>DollV17.defaults(id)),pet=homeland.pet?.kind;
-   const key=JSON.stringify([guests,looks,pet]);if(cast===key)return;
+   const uploads=['me',...guests].map(id=>mediaCache.get('chibi:'+id));
+   const key=JSON.stringify([guests,looks,pet,homeland.paper45,!!atlas]);
+   if(cast?.key===key&&uploads.every((value,i)=>value===cast.uploads[i]))return;
    for(let i=layout.props.length-1;i>=0;i--)if(layout.props[i][0]==='visitor')layout.props.splice(i,1);
-   cast=key;hero?.root.removeFromParent();actors.forEach(a=>a.root.removeFromParent());actors=[];
-   hero=art.actor(scene,looks[0]);
+   cast={key,uploads};dropPeople();
+   hero=person('me',looks[0]);
    const spots=inside?[[2.8,-1.4],[-2.5,-1],[2.65,1.9],[-2.22,2.72],[1.65,3.08],[.14,-1.9]]:[[1.81,-1.6],[-2.73,-1.68],[5.76,1.03],[-5.4,2.5],[.9,4.14],[.95,2.07]];
    const members=guests.map((id,i)=>({id,look:looks[i+1]}));if(pet)members.push({pet});
    for(const m of members){
     const slot=spots.findIndex(([x,z])=>layout.clear(x,z)&&Math.hypot(x-p.x,z-p.z)>1.24);if(slot<0)continue;
-    const [x,z]=spots.splice(slot,1)[0],a=art.actor(scene,m.look,m.pet);
+    const [x,z]=spots.splice(slot,1)[0],a=m.pet?art.actor(scene,null,m.pet):person(m.id,m.look);
     layout.props.push(['visitor',x,z,m.pet?.58:1,m.pet?.58:1]);
-    a.root.position.set(x,0,z);a.root.rotation.y=x>0?-.52:.52;actors.push({...a,...m});
+    a.root.position.set(x,0,z);a.root.rotation.y=x>0?-.52:.52;a.face?.(a.root.rotation.y);actors.push({...a,...m});
    }
   }
   function growth(){
@@ -190,10 +208,28 @@
    if(path.length){halt();context();return}
    const m=closest();walkTo(W.dist(m.station,p)<.9?m.id:inside?'table':closest(marks.filter(o=>o.id.startsWith('plot'))).id);
   };
+  function wardrobe(){
+   halt();context();
+   if(!atlas)Wardrobe45.atlas().then(img=>{if(!abort.signal.aborted){atlas=img;refresh()}}).catch(e=>toast(e.message));
+   const ids=['me',...roles.map(r=>r.id)];
+   const d=homePanel(`<div class="closet45">
+    <h2>我的衣橱</h2>
+    <div class="modes45"><button aria-pressed="${!homeland.paper45}">立体穿搭</button><button aria-pressed="${!!homeland.paper45}">原画穿搭</button></div>
+    <p>${homeland.paper45?'保留原画细节，人物正面显示，走路时会迈步。':'人物跟随方向转身，衣服按身形贴合，背面和侧面会有简化。'}</p>
+    <div class="closetList45">${ids.map((id,i)=>`<button>${chibiAvatar(id)}<strong>${escapeHtml(i?roles[i-1].name:profile.name)}</strong><small>${!i?'我':living.guests.includes(id)?'做客中':'好友'} · 换装 ›</small></button>`).join('')}</div>
+   </div>`);
+   d.querySelectorAll('.modes45 button').forEach((b,i)=>b.onclick=()=>{
+    const old=homeland.paper45;homeland.paper45=!!i;
+    if(!homeStore()){homeland.paper45=old;return}
+    refresh();d.close();toast(i?'已切换为原画穿搭':'已切换为立体穿搭');
+   });
+   d.querySelectorAll('.closetList45 button').forEach((b,i)=>b.onclick=()=>openChibiEditor(ids[i]));
+  }
+  hanger.onclick=wardrobe;
   more.onclick=()=>{
    halt();context();
    const actions=[['去吃饭',()=>walkTo('table')],inside?['去做饭',()=>walkTo('stove')]:['进小屋',()=>walkTo('house')],
-    ['换装',()=>openHomePanel('dress')],['宠物',()=>openHomePanel('pet')],['邀请好友',openLivingInvites],['每日任务',()=>openHomePanel('tasks')],
+    ['换装',wardrobe],['宠物',()=>openHomePanel('pet')],['邀请好友',openLivingInvites],['每日任务',()=>openHomePanel('tasks')],
     ['经典家园',()=>switchMode('classic')]];
    const d=homePanel('<h2>家园</h2><p class="section-note">拖动摇杆，或轻点想去的地方。点菜地、餐桌和房门，小人会自己走过去。</p><div class="choices44">'+actions.map(([name])=>'<button>'+name+'</button>').join('')+'</div>');
    d.querySelectorAll('.choices44 button').forEach((b,i)=>b.onclick=()=>{d.close();actions[i][1]()});
@@ -246,11 +282,11 @@
   }
   function draw(now){
    if(!width||!height)return;
-   const fx=p.x*(inside?.7:.91),fz=inside?p.z*.46-1.18:p.z*.77;
+   const fx=p.x*(zoomLevel===2?1:inside?.7:.91),fz=zoomLevel===2?p.z-.55:inside?p.z*.46-1.18:p.z*.77;
    camera.position.set(fx,12,fz+13);camera.lookAt(fx,0,fz);camera.updateMatrixWorld();
-   hero.root.position.set(p.x,0,p.z);hero.root.rotation.y=angle;
+   hero.root.position.set(p.x,0,p.z);hero.root.rotation.set(0,angle,0);hero.face?.(angle);
    const eating=now<heartEnd;
-   hero.root.rotation.x=eating?Math.sin((heartEnd-now)*.012)*.1:0;
+   hero.root.rotation.x+=eating?Math.sin((heartEnd-now)*.012)*.1:0;
    function project(node,v){
     v.project(camera);const x=(v.x+1)*width/2,y=(1-v.y)*height/2;
     node.hidden=x<20||x>width-20||y<92||y>height-50;
@@ -260,7 +296,7 @@
     project(m.b,m.at.clone());
     // Hide only the chip covering the player; the contextual action stays available.
     const dx=Math.abs(p.x-m.at.x),dy=(p.z-m.at.z)*.678+(m.at.y-1.16)*.735;
-    if(dx<.74+23*view/width&&Math.abs(dy)<1.01+12*view/width)m.b.hidden=true;
+    if(dx<.74+23*view/width&&Math.abs(dy)<(homeland.paper45?2.03:1.12)+12*view/width)m.b.hidden=true;
    }
    q('.ate44').hidden=!eating;
    if(eating)project(q('.ate44'),new T.Vector3(p.x,3.5-(heartEnd-now)*.00026,p.z));
@@ -310,10 +346,10 @@
    start(){
     const state=homeland.garden44;
     build(state?.inside===true,state);size();bind();observer.observe(el);draw(performance.now());anim=requestAnimationFrame(tick);
-   },refresh,
+   },refresh,setAtlas(img){atlas=img;refresh()},
    destroy(){
     cancelAnimationFrame(anim);abort.abort();observer.disconnect();save();
-    release(scene);sun?.shadow.dispose();art.dispose();renderer.dispose();renderer.forceContextLoss();
+    dropPeople();release(scene);sun?.shadow.dispose();art.dispose();renderer.dispose();renderer.forceContextLoss();
    }
   };
  }

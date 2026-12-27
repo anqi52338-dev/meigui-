@@ -24,3 +24,16 @@
 .choices44 button{display:grid;place-items:center;min-height:50px;padding:10px;border:1px solid #f6d4db;background:#fff5f6;color:#754551;font-size:14px;border-radius:15px;gap:3px}
 .choices44 small{color:#976c65}
 @media(max-height:650px){.garden44 .hud44{top:36px}.garden44 .stick44,.garden44 .act44{bottom:14px}}
+.closet45 h2{margin-bottom:14px}
+.closet45 .modes45{display:flex;gap:4px;border-radius:19px;background:#faedf0;padding:4px}
+.closet45 .modes45 button{flex:1;border:none;padding:10px 0;border-radius:16px;color:#885969;background:transparent;font-size:13px}
+.closet45 .modes45 button[aria-pressed=true]{background:#fff;box-shadow:0 2px 6px #b7758624;color:#a74765;font-weight:700}
+.closet45 p{margin:10px 3px 15px;color:#906677;font-size:12px;line-height:1.5}
+.closetList45{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.closetList45 button{display:grid;place-items:center;gap:4px;padding:9px 3px 12px;border-radius:19px;border:1px solid #f5dce3;background:linear-gradient(#fff9f9,#fff2f6);color:#754553}
+.closetList45 button:first-child{background:linear-gradient(#fff5eb,#ffe5eb)}
+.closetList45 .chibi{position:relative;display:block;width:85px;height:132px;margin:0;left:auto;top:auto}
+.closetList45 .chibi img{width:100%;height:100%;object-fit:contain}
+.closetList45 strong{max-width:110px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px}
+.closetList45 small{font-size:11px;color:#9b5267}
+
