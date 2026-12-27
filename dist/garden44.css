@@ -37,3 +37,15 @@
 .closetList45 strong{max-width:110px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px}
 .closetList45 small{font-size:11px;color:#9b5267}
 
+.garden44 .talk46{position:absolute;bottom:calc(54px + env(safe-area-inset-bottom,0px));left:52%;transform:translateX(-50%);font-size:13px;padding:10px 14px;white-space:nowrap;z-index:1}
+.speech46 span{position:absolute;z-index:2;transform:translate(-50%,-100%);background:#fffdf7f5;box-shadow:0 3px 9px #885c5330;border-radius:14px;max-width:162px;width:max-content;padding:7px 11px;font-size:12px;line-height:1.5;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;pointer-events:none}
+.speech46 span[hidden]{display:none}
+.unavailable46{padding:24px}
+.unavailable46:before{display:none}
+@media(max-width:355px){.garden44 .stick44{left:11px;width:87px;height:87px}.garden44 .act44{right:12px;min-width:76px}.garden44 .talk46{padding:9px 10px}}
+
+.garden44 .tags44 .field46{width:34px;height:34px;padding:0;border:0;background:radial-gradient(circle,#fffdf5f2 0 46%,transparent 50%);box-shadow:none;font-size:9px}
+.garden44 .tags44 .field46:after{display:none}
+.garden44 .field46 svg{width:16px;height:16px;pointer-events:none}
+.garden44 .tags44 .field46:active{background:#fff8ef}
+

@@ -1,6 +1,6 @@
 /* 3D home shares the existing farm, kitchen, wardrobe, household and wallet. */
 (()=>{
- const classic=renderHomeland,stopClassic=stopHomeGame,W=GardenWalk44;
+ const W=GardenWalk44;
  let active=null,serial=0,loading=null;
  function engine(){
   if(window.THREE)return Promise.resolve(window.THREE);
@@ -10,29 +10,22 @@
   });
   return loading;
  }
- function switchMode(mode){
-  stopHomeGame();homeland.view44=mode;homeStore();renderHomeland();
+ function unavailable(){
+  stopHomeGame();
+  screen.innerHTML='<div class="garden44 wait44 unavailable46"><p>暂时无法加载 3D 家园，请检查网络或 WebGL 支持。</p><button>重新加载</button><button>返回手机桌面</button></div>';
+  const [retry,back]=screen.querySelectorAll('.unavailable46 button');
+  retry.onclick=renderHomeland;back.onclick=()=>go('home');
  }
- function traditional(){
-  classic();
-  const side=screen.querySelector('.game-side');
-  if(side){
-   const b=document.createElement('button');b.textContent='3D';b.ariaLabel='切换到 3D 家园';
-   b.onclick=()=>switchMode('3d');side.prepend(b);
-  }
- }
- stopHomeGame=function(){
-  serial++;active?.destroy();active=null;stopClassic();
- };
+ stopHomeGame=function(){serial++;active?.destroy();active=null};
  renderHomeland=function(){
   if(tab!=='homeland')return;
   if(active){active.refresh();return}
   stopHomeGame();
   homeland=PalaisHome.normalize(homeland,Date.now());
-  if(homeland.view44==='classic')return traditional();
+  delete homeland.view44;
   const ticket=serial;
-  screen.innerHTML='<div class="garden44 wait44"><button>先玩经典家园</button></div>';
-  screen.querySelector('.wait44 button').onclick=()=>switchMode('classic');
+  screen.innerHTML='<div class="garden44 wait44"><button>返回手机桌面</button></div>';
+  screen.querySelector('.wait44 button').onclick=()=>go('home');
   const outfits=Wardrobe45.atlas().catch(()=>null);
   engine().then(async T=>{
    const atlas=await Promise.race([outfits,new Promise(resolve=>setTimeout(()=>resolve(null),1400))]);
@@ -44,13 +37,13 @@
    });
   }).catch(err=>{
    if(ticket!==serial||tab!=='homeland')return;
-   console.warn('家园 3D',err);switchMode('classic');toast('暂时无法开启 3D，已打开经典家园');
+   console.warn('家园 3D',err);unavailable();
   });
  };
  function game(T,atlas){
   screen.innerHTML=`<section class="garden44" aria-label="3D 家园">
    <canvas aria-label="点地面走动，点菜地种菜，点餐桌吃饭"></canvas>
-   <div class="tags44"></div><div class="hud44">
+   <div class="tags44"></div><div class="speech46"></div><button class="talk46"></button><div class="hud44">
    <button aria-label="返回手机桌面">‹</button><span><b></b><small></small></span>
    <button aria-label="打开衣橱" class="hanger45"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 6.8a2.6 2.6 0 1 1 3.9 2.3Q12 9.8 12 11L2.7 17q-1.5 1.5.7 1.5h17.2q2.2 0 .7-1.5L12 11"/></svg></button>
    <button aria-label="调整视野">−</button><button aria-label="家园菜单">•••</button></div>
@@ -72,7 +65,7 @@
   function size(){
    width=el.clientWidth;height=el.clientHeight;if(!width||!height)return;
    renderer.setSize(width,height,false);
-   view=Math.max((inside?[7.35,11.3,4.8]:[10.2,14.9,5.3])[zoomLevel],width/height*10);
+   view=Math.max((inside?[7.35,11.3,4.8]:[11.75,20.2,5.1])[zoomLevel],width/height*10);
    camera.left=-view/2;camera.right=view/2;camera.top=view*height/width/2;camera.bottom=-camera.top;
    camera.updateProjectionMatrix();dirty=true;
   }
@@ -109,15 +102,17 @@
    cast='';actors=[];hero=null;cropMesh=null;cropID='';moving=false;
    q('.hud44 b').textContent=room?'小屋':'花园';
    q('.tags44').replaceChildren();
-   marks=(room?['stove','table','door']:['house','table',...W.plots.map((_,i)=>'plot'+i)]).map(id=>{
+   marks=(room?['stove','table','door']:['house','table','pond','mail',...W.plots.map((_,i)=>'plot'+i)]).map(id=>{
     const [,x,z]=layout.props.find(o=>o[0]===id)||[id,0,4];
     const b=document.createElement('button');q('.tags44').append(b);b.onclick=()=>walkTo(id);
-    const y=id.startsWith('plot')?.84:id==='door'?.23:id==='house'?1.5:1.73;
+    if(id.startsWith('plot'))b.className='field46';
+    const y=id.startsWith('plot')?1.02:id==='door'?.23:id==='house'?1.5:1.73;
     return {id,b,station:W.station(id,inside),at:new T.Vector3(x,y,id==='house'?-3.3:z)};
    });
    refresh();
   }
   function dropPeople(){
+   q('.speech46').replaceChildren();
    for(const a of [hero,...actors])if(a){if(a.dispose)a.dispose();else a.root.removeFromParent()}
    actors=[];hero=null;
   }
@@ -135,15 +130,102 @@
    for(let i=layout.props.length-1;i>=0;i--)if(layout.props[i][0]==='visitor')layout.props.splice(i,1);
    cast={key,uploads};dropPeople();
    hero=person('me',looks[0]);
-   const spots=inside?[[2.8,-1.4],[-2.5,-1],[2.65,1.9],[-2.22,2.72],[1.65,3.08],[.14,-1.9]]:[[1.81,-1.6],[-2.73,-1.68],[5.76,1.03],[-5.4,2.5],[.9,4.14],[.95,2.07]];
+   bubble('me',hero);
+   q('.talk46').textContent=guests.length?'聊天 · '+guests.length:'邀请角色';
+   q('.talk46').onclick=()=>{halt();if(guests.length)chat();else openLivingInvites()};
+   const spots=inside?[[2.8,-1.4],[-2.5,-1],[2.65,1.9],[-2.22,2.72],[1.65,3.08],[.14,-1.9]]:[[1.75,-1.67],[-2.65,-1.78],[1.18,1.67],[5.73,1.35],[-4.7,-2.57],[.98,4.2],[6.8,5.76]];
    const members=guests.map((id,i)=>({id,look:looks[i+1]}));if(pet)members.push({pet});
    for(const m of members){
     const slot=spots.findIndex(([x,z])=>layout.clear(x,z)&&Math.hypot(x-p.x,z-p.z)>1.24);if(slot<0)continue;
     const [x,z]=spots.splice(slot,1)[0],a=m.pet?art.actor(scene,null,m.pet):person(m.id,m.look);
-    layout.props.push(['visitor',x,z,m.pet?.58:1,m.pet?.58:1]);
+    a.hit=['visitor',x,z,m.pet?.58:1,m.pet?.58:1];
+    a.home={x,z};layout.props.push(a.hit);
+    if(m.id)bubble(m.id,a);
     a.root.position.set(x,0,z);a.root.rotation.y=x>0?-.52:.52;a.face?.(a.root.rotation.y);actors.push({...a,...m});
    }
   }
+  function bubble(id,a){
+   const chip=document.createElement('span');chip.dataset.livingBubble=id;chip.hidden=true;
+   q('.speech46').append(chip);a.chip=chip;
+  }
+  // Use the same obstacles for guests. Approach the edge if a player is already at a plot.
+  function guestStep(a,now,dt){
+   const job=a.pet?null:living.jobs.find(j=>j.status==='queued'&&j.roleId===a.id);
+   if(inside&&job)return;
+   const pos=a.root.position,goal=job?W.station('plot'+job.action.index,false):a.home;
+   if(!job&&!a.pet&&W.dist(pos,goal)<.04&&!a.route)return;
+   if(a.retryAt>now)return;
+   if(!a.route||a.job!==job){
+    const nav=W.world(inside);
+    for(const b of actors)if(b!==a)nav.props.push(b.hit);
+    nav.props.push(['visitor',p.x,p.z,.8,.8]);
+    let at=goal;
+    if(a.pet){
+     at={x:pos.x+Math.random()*4-2,z:pos.z+Math.random()*4-2};
+     if(!nav.clear(at.x,at.z)){a.retryAt=now+1500;return}
+    }else if(!nav.clear(at.x,at.z)){
+     const alt=[-.92,.92,-1.15,1.15].map(dx=>({x:goal.x+dx,z:goal.z})).find(v=>nav.clear(v.x,v.z));
+     if(!alt){a.retryAt=now+1200;return}at=alt;
+    }
+    a.nav=nav;a.job=job;a.route=nav.route(pos,at);a.at=at;
+   }
+   const to=a.route[0];
+   if(to){
+    const x=to.x-pos.x,z=to.z-pos.z,len=Math.hypot(x,z);
+    const inc=Math.min(len,dt*(a.pet?1.38:2.7)),q={x:pos.x,z:pos.z};
+    if(len>.001)a.nav.move(q,x/len*inc,z/len*inc);
+    if((len>.02&&W.dist(q,pos)<.0001)||(W.dist(q,p)<(a.pet?.7:.9)&&W.dist(q,p)<W.dist(pos,p))){
+     a.retryAt=now+800;a.route=null;a.walk(0,0);dirty=true;return;
+    }
+    if(len>.001){
+     const yaw=Math.atan2(x,z);a.root.rotation.y=yaw;a.face?.(yaw);
+     a.walk(now/1000,.85);pos.x=a.hit[1]=q.x;pos.z=a.hit[2]=q.z;
+    }
+    if(W.dist(pos,to)<.02)a.route.shift();
+    dirty=true;
+   }
+   if(a.route.length)return;
+   a.route=null;a.walk(0,0);dirty=true;
+   if(W.dist(pos,a.at)>.05){a.retryAt=now+950;return}
+   if(job){
+    const [x,z]=W.plots[job.action.index],yaw=Math.atan2(x-pos.x,z-pos.z);
+    a.root.rotation.y=yaw;a.face?.(yaw);
+    livingCompleteJob(job,{visitors:{[a.id]:a}});
+    a.retryAt=now+1600;refresh();
+   }else{
+    a.root.rotation.y=0;a.face?.(0);
+    a.retryAt=now+(a.pet?3000:900);
+   }
+  }
+  function chat(target='all'){
+   halt();
+   const guests=living.guests.map(id=>roles.find(r=>r.id===id)).filter(Boolean);
+   if(!guests.length){openLivingInvites();return}
+   const d=homePanel(`<h2>家园聊天</h2><form class="living-form" id="livingChatForm">
+    <select name="audience" aria-label="家园对话对象"><option value="all">和大家聊</option>${guests.map(r=>`<option value="${escapeHtml(r.id)}">单独 · ${escapeHtml(r.name)}</option>`).join('')}</select>
+    <input name="message" aria-label="家园消息" placeholder="对身边的人说句话…" maxlength="1000" required>
+    <button class="primary" formnovalidate>${livingChatBusy?'停止':'发送'}</button></form>
+    <div class="choices44"><button>邀请角色</button><button>家园记录</button>${guests.map(r=>'<button>'+escapeHtml(r.name)+'<small>聊天 · 派遣 · 换装</small></button>').join('')}</div>`);
+   const form=d.querySelector('form');form.elements.audience.value=target;
+   form.onsubmit=e=>{
+    e.preventDefault();if(livingChatBusy){livingChatController?.abort();return}
+    const value=form.elements.message.value.trim();if(!value)return;
+    const res=sendLivingChat(value,form.elements.audience.value);if(livingChatBusy)d.close();
+    res.catch(err=>toast(err.message));
+   };
+   const actions=[openLivingInvites,openLivingHistory,...guests.map(r=>()=>guest(r.id))];
+   d.querySelectorAll('.choices44 button').forEach((b,i)=>b.onclick=actions[i]);
+  }
+  function life(){
+   const actions=[['休息','一起休息了一会儿'],['洗漱','洗漱后换上干净衣服'],['学习','一起看书学习了一会儿'],['整理食材',null]];
+   const d=homePanel('<h2>小屋日常</h2><div class="choices44">'+actions.map(([name])=>'<button>'+name+'</button>').join('')+'</div>');
+   d.querySelectorAll('.choices44 button').forEach((b,i)=>b.onclick=()=>{d.close();if(i===3)openLivingKitchen();else roomLifeAction(actions[i][1])});
+  }
+  const fieldIcons={
+   '播种':'<path fill="#92bc68" d="M11 16C3 16 2 10 2 7q10 0 9 9"/><path fill="#63975c" d="M12 14Q11 4 22 3q0 10-10 11"/><path stroke="#63975c" stroke-width="2" stroke-linecap="round" d="M12 12v9"/>',
+   '浇水':'<path fill="#65b6ea" d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" d="M8 15q0 3 3 4"/>',
+   '收获':'<path fill="#e69a4c" d="M2 10h20l-3 11H5z"/><path fill="none" stroke="#a86a38" stroke-width="2" d="M6 11a6 7 0 1 1 12 0"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" d="m8 15 3 3 5-5"/>'
+  };
   function growth(){
    const now=Date.now(),plots=homeland.plots.slice(0,W.plots.length);
    const progress=plots.map(o=>!o?null:[o.crop,PalaisHome.ready(o,now)?3:!o.watered?0:(now-o.planted)/PalaisHome.crops[o.crop].time<.6?1:2]);
@@ -154,7 +236,7 @@
     progress.forEach((state,i)=>{if(state){const [x,z]=W.plots[i];art.crop(art.group(g,x,0,z),...state)}});
     cropMesh=art.batch(g);scene.add(cropMesh);dirty=true;
    }
-   const names={house:'进屋',stove:'做饭',table:'吃饭',door:'出门'};
+   const names={house:'进屋',stove:'做饭',pond:'钓鱼',mail:'邻居菜园',table:'吃饭',door:'出门'};
    for(const m of marks){
     let label=names[m.id],title=label;
     if(!label){
@@ -162,8 +244,14 @@
      label=!o?'播种':PalaisHome.ready(o,now)?'收获':!o.watered?'浇水':Math.ceil(Math.max(0,c.time-now+o.planted)/1000)+' 秒';
      title=o?c.name+' · '+label:label;
     }
-    if(m.label!==label){m.b.textContent=label;m.label=label}
+    if(m.label!==label){
+     const icon=fieldIcons[label];
+     if(icon)m.b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icon+'</svg>';
+     else m.b.textContent=m.id.startsWith('plot')?label.replace(' 秒','s'):label;
+     m.label=label;
+    }
     if(m.b.title!==title)m.b.title=title;
+    if(m.id.startsWith('plot'))m.b.setAttribute('aria-label','菜地 '+(+m.id.slice(4)+1)+' · '+title);
    }
    context();
   }
@@ -191,6 +279,8 @@
    angle=direction=Math.atan2(x-p.x,z-p.z);dirty=true;
    if(id==='table')dinner();
    else if(id==='stove')openLivingKitchen();
+   else if(id==='pond')openHomeFishing();
+   else if(id==='mail')openHomePanel('neighbors');
    else homePlot(+id.slice(4));
   }
   function walkTo(id,goal=W.station(id,inside)){
@@ -230,7 +320,9 @@
    halt();context();
    const actions=[['去吃饭',()=>walkTo('table')],inside?['去做饭',()=>walkTo('stove')]:['进小屋',()=>walkTo('house')],
     ['换装',wardrobe],['宠物',()=>openHomePanel('pet')],['邀请好友',openLivingInvites],['每日任务',()=>openHomePanel('tasks')],
-    ['经典家园',()=>switchMode('classic')]];
+    ['家园聊天',()=>chat()],['家园记录',openLivingHistory],
+    ['邻居菜园',()=>openHomePanel('neighbors')],inside?['小屋日常',life]:['去钓鱼',()=>walkTo('pond')],
+    ['购物',()=>go('shop')],['共同主人',()=>openHomePanel('owners')]];
    const d=homePanel('<h2>家园</h2><p class="section-note">拖动摇杆，或轻点想去的地方。点菜地、餐桌和房门，小人会自己走过去。</p><div class="choices44">'+actions.map(([name])=>'<button>'+name+'</button>').join('')+'</div>');
    d.querySelectorAll('.choices44 button').forEach((b,i)=>b.onclick=()=>{d.close();actions[i][1]()});
   };
@@ -239,8 +331,8 @@
 
   function guest(id){
    const r=roles.find(o=>o.id===id);if(!r)return;
-   const d=homePanel('<h2>'+escapeHtml(r.name)+'</h2><div class="choices44"><button>一起做饭</button><button>换装</button><button>家园记录</button><button>经典家园聊天</button></div>');
-   const actions=[()=>openLivingKitchen(id),()=>openChibiEditor(id),openLivingHistory,()=>switchMode('classic')];
+   const d=homePanel('<h2>'+escapeHtml(r.name)+'</h2><div class="choices44"><button>一起做饭</button><button>换装</button><button>家园记录</button><button>单独聊天</button><button>派遣种地</button></div>');
+   const actions=[()=>openLivingKitchen(id),()=>openChibiEditor(id),openLivingHistory,()=>chat(id),()=>{if(inside)build(false,null);openLivingDispatch(id)}];
    d.querySelectorAll('.choices44 button').forEach((b,i)=>b.onclick=()=>{d.close();actions[i]()});
   }
   function tap(ev){
@@ -278,11 +370,11 @@
    on(window,'keyup',e=>keys.delete(e.code));on(window,'blur',()=>{halt();context()});
    on(document,'visibilitychange',()=>{halt();if(document.hidden)save();else refresh()});
    on(window,'pagehide',save);
-   on(canvas,'webglcontextlost',e=>{e.preventDefault();switchMode('classic');toast('图形连接中断，已切换到经典家园')});
+   on(canvas,'webglcontextlost',e=>{e.preventDefault();unavailable()});
   }
   function draw(now){
    if(!width||!height)return;
-   const fx=p.x*(zoomLevel===2?1:inside?.7:.91),fz=zoomLevel===2?p.z-.55:inside?p.z*.46-1.18:p.z*.77;
+   const fx=zoomLevel===2?p.x:inside?p.x*.7:zoomLevel===1?0:p.x*.84-.65,fz=zoomLevel===2?p.z-.75:inside?p.z*.46-1.18:zoomLevel===1?0:p.z*.8;
    camera.position.set(fx,12,fz+13);camera.lookAt(fx,0,fz);camera.updateMatrixWorld();
    hero.root.position.set(p.x,0,p.z);hero.root.rotation.set(0,angle,0);hero.face?.(angle);
    const eating=now<heartEnd;
@@ -292,11 +384,19 @@
     node.hidden=x<20||x>width-20||y<92||y>height-50;
     node.style.left=x+'px';node.style.top=y+'px';
    }
+   for(const a of [hero,...actors]){
+    if(!a.chip)continue;
+    const at=a.root.position.clone();at.y=homeland.paper45?4.27:3.38;
+    at.project(camera);const left=(at.x+1)*width/2,top=(1-at.y)*height/2;
+    a.chip.style.left=W.clamp(left,84,width-84)+'px';
+    a.chip.style.top=W.clamp(top,163,height-130)+'px';
+   }
    for(const m of marks){
     project(m.b,m.at.clone());
     // Hide only the chip covering the player; the contextual action stays available.
     const dx=Math.abs(p.x-m.at.x),dy=(p.z-m.at.z)*.678+(m.at.y-1.16)*.735;
-    if(dx<.74+23*view/width&&Math.abs(dy)<(homeland.paper45?2.03:1.12)+12*view/width)m.b.hidden=true;
+    const radius=m.id.startsWith('plot')?11:23;
+    if(dx<.74+radius*view/width&&Math.abs(dy)<(homeland.paper45?2.03:1.12)+12*view/width)m.b.hidden=true;
    }
    q('.ate44').hidden=!eating;
    if(eating)project(q('.ate44'),new T.Vector3(p.x,3.5-(heartEnd-now)*.00026,p.z));
@@ -310,7 +410,8 @@
    anim=requestAnimationFrame(tick);
    const dt=Math.min(.06,(now-last)/1000);last=now;
    if(document.hidden)return;
-   if(now>next){growth();next=now+1000}
+   if(now>next){growth();livingUpdateBubbles();next=now+1000}
+   for(const a of actors)if(!a.blocked)guestStep(a,now,dt);
    if((moving||pointer!=null||path.length||keys.size)&&document.querySelector('dialog[open]'))halt();
    const down=(a,b)=>Number(keys.has(a)||keys.has(b));
    let x=joy.x+down('ArrowRight','KeyD')-down('ArrowLeft','KeyA'),z=joy.z+down('ArrowDown','KeyS')-down('ArrowUp','KeyW');

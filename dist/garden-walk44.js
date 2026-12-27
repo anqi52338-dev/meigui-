@@ -1,19 +1,19 @@
 /* Metres on the XZ plane. Obstacles and interaction positions are shared with the renderer. */
 const GardenWalk44=(()=>{
- const plots=[[-3.12,1.24],[-1.02,1.24],[-3.12,3.54],[-1.02,3.54]];
+ const plots=Array.from({length:9},(_,i)=>[-5.82+2.18*(i%3),1.46+2.96*Math.floor(i/3)]);
  const yards=[
   ['house',0,-5.8,6.6,4.4],['pond',3.86,3.5,3.64,3.7],
   ['pot',-1.18,-3.48,.68,.68],['pot',1.18,-3.48,.68,.68],
-  ['table',3.97,-.91,2.58,1.96],['mail',-1.72,6.4,.64,.64],
+  ['table',3.97,-.91,2.58,1.96],['mail',1.74,8.23,.64,.64],
   ...plots.map(([x,z],i)=>['plot'+i,x,z,1.86,1.68]),
-  ...[[-5.65,-5],[-5.85,-.6],[-5.83,5.35],[5.65,-5.3],[5.92,6.1]].map(([x,z])=>['tree',x,z,1.1,1.1])
+  ...[[-5.65,-5],[-8.05,-1.7],[-8.18,5.35],[5.65,-5.3],[7.72,7.7],[8.2,-.77]].map(([x,z])=>['tree',x,z,1.1,1.1])
  ];
  const rooms=[['stove',-2.6,-3.68,4.22,1.4],['shelf',3.45,-3.73,2.36,1.32],['table',.15,-.15,3.5,2.12],['sofa',-4,1.95,1.24,3.42],['plant',4,2.8,1,1]];
  const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
  const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
  function world(inside){
   const props=[...(inside?rooms:yards)];
-  const bounds=inside?[4.86,4.36]:[6.9,7.3];
+  const bounds=inside?[4.86,4.36]:[9.12,9.75];
   const spawn=inside?{x:0,z:2.75}:{x:.24,z:-.63};
   function clear(x,z,r=.39){
    if(!Number.isFinite(x+z)||Math.abs(x)>bounds[0]-r||Math.abs(z)>bounds[1]-r)return false;
@@ -62,9 +62,9 @@ const GardenWalk44=(()=>{
  }
  function station(id,inside){
   if(id.startsWith('plot')){
-   const [x,z]=plots[Number(id.slice(4))];return {x,z:z+(z<2?-1.45:1.45)};
+   const [x,z]=plots[Number(id.slice(4))];return {x,z:z+(z<6?-1.48:1.48)};
   }
-  return (inside?{door:[0,3.62],stove:[-2.5,-2.23],table:[.15,1.6]}:{house:[0,-2.65],table:[3.97,.74],pond:[3.8,1],mail:[-.84,6.35]})[id]?.reduce((p,v,i)=>({...p,[i?'z':'x']:v}),{});
+  return (inside?{door:[0,3.62],stove:[-2.5,-2.23],table:[.15,1.6]}:{house:[0,-2.65],table:[3.97,.74],pond:[3.8,1],mail:[.88,8.23]})[id]?.reduce((p,v,i)=>({...p,[i?'z':'x']:v}),{});
  }
  function eat(wallet,id){
   if(!Object.hasOwn(wallet.inventory||{},id)||!Number.isSafeInteger(wallet.inventory[id])||wallet.inventory[id]<1)throw Error('这份食物已经吃完了');

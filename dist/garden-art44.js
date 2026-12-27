@@ -133,10 +133,11 @@ const GardenArt44=(()=>{
    if(i%4===0)flower(p,x,.04,z,.055,[milk,pink,0xffdc67][i%3]);
    else oval(p,i%2?0x9bcb69:0xbdda72,x,0,z,.14,.028,.087);
   }
-  for(let i=0;i<14;i++)oval(p,[0xffeccc,0xf5d8b9,0xffe1c1][i%3],.12*sin(i*2),.015,7.12-i*.8,.67+.1*cos(i),.036,.37);
-  for(let i=-7;i<=7;i++)for(const k of [-1,1]){
+  for(let i=0;i<17;i++)oval(p,[0xffeccc,0xf5d8b9,0xffe1c1][i%3],.12*sin(i*2),.015,9.59-i*.8,.67+.1*cos(i),.036,.37);
+  for(let i=-10;i<=10;i++)for(const k of [-1,1]){
    for(const side of [0,1]){
-    const x=side?7*k:i,z=side?i:k*7.43;
+    if(!side&&Math.abs(i)>9)continue;
+    const x=side?9.3*k:i,z=side?i:k*10;
     box(p,cream,x,.49,z,.16,.98,.16);cyl(p,milk,x,1.04,z,.135,.16,0,4).rotation.y=.78;
     for(const h of [.36,.75])box(p,milk,x,h,z,side?.1:1.01,.105,side?1.04:.1);
     if(i%2===0&&i!==0){
@@ -144,10 +145,10 @@ const GardenArt44=(()=>{
      for(let n=-1;n<=1;n++)flower(p,x+n*.36,.66,z+.18,.108,n?pink:milk);
     }
    }
-   if(i%3===0 && (k<0||i!==0))tree(group(p,i*2,0,k*11.8),i+9);
-   if(i%3===1)tree(group(p,k*10.8,0,i*2),i);
+   if(i%3===0 && (k<0||i!==0))tree(group(p,i*2,0,k*14.4),i+9);
+   if(i%3===1)tree(group(p,k*13,0,i*2),i);
   }
-  bow(p,0,.84,7.55,1.12);
+  bow(p,0,.84,10.12,1.12);
  }
  function prop(g,id,w,d,i){
   if(id==='tree')tree(g,i);

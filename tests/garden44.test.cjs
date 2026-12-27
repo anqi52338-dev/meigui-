@@ -2,7 +2,7 @@ const assert=require('node:assert/strict');
 const W=require('../dist/garden-walk44.js');
 for(const inside of [true,false]){
  const w=W.world(inside);
- const ids=inside?['table','door','stove']:['house','table','plot0','plot1','plot2','plot3'];
+ const ids=inside?['table','door','stove']:['house','table',...Array.from({length:9},(_,i)=>'plot'+i)];
  const stations=ids.map(id=>W.station(id,inside));
  for(const start of [w.spawn,...stations]){
   assert(w.clear(start.x,start.z));
@@ -33,3 +33,14 @@ assert.equal(after.balance,45);
 assert.throws(()=>W.eat(after,'meal:soup'));
 assert.throws(()=>W.eat(after,'__proto__'));
 console.log('Garden routes, collision, inventory OK');
+
+const H=require('../dist/home-engine.js');
+const old=H.create();
+const crop={crop:'radish',watered:true,planted:1234};
+old.plots=[null,null,null,{...crop}];
+const home=H.normalize(old,5000);
+assert.deepEqual(home.plots,[null,null,null,crop,null,null,null,null,null]);
+const seeded=H.apply(home,{type:'plant',index:8,crop:'radish'},5000).state;
+assert.equal(seeded.plots[8].crop,'radish');
+assert.deepEqual(seeded.plots[3],crop);
+assert.throws(()=>H.apply(home,{type:'plant',index:9,crop:'radish'},5000));
