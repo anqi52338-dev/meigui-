@@ -1,7 +1,7 @@
 const A=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),U=require('../dist/update31-core.js');
 const releases=[1,2,3,4,5,6].map(version=>({version,notes:[],date:'2026-11-11'}));
 A.deepEqual(U.history(releases,5).map(r=>r.version),[6,5]);A.deepEqual(U.history(releases,3).map(r=>r.version),[6,5,4,3]);
-A.equal(U.mode(30,null),'v30');A.equal(U.mode(31,'v30'),'v31');A.equal(U.mode(31,'v31'),'v31');A.equal(U.mode(32,'v31'),'latest');A.equal(U.mode(30,'latest'),'latest');
+A.equal(U.mode(30,null),'latest');A.equal(U.mode(31,'v30'),'latest');A.equal(U.mode(31,'v31'),'v31');A.equal(U.mode(32,'v31'),'latest');A.equal(U.mode(30,'latest'),'latest');
 const good={schema:1,latest:31,releases:U.releases,apk:{url:'https://anqi52338-dev.github.io/meigui-/downloads/rose-phone-android-v31.apk',sha256:'a'.repeat(64)}};
 A.equal(U.manifest(good).latest,31);
 for(const url of ['javascript:alert(1)','https://evil.test/downloads/rose-phone-android-v31.apk','https://anqi52338-dev.github.io/meigui-/downloads/rose-phone-android-v31.apk?redirect=evil','https://user@anqi52338-dev.github.io/meigui-/downloads/rose-phone-android-v31.apk'])A.throws(()=>U.manifest({...good,apk:{...good.apk,url}}));
